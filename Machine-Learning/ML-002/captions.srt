@@ -1,0 +1,767 @@
+1
+00:00:00,450 --> 00:00:05,576
+Welcome back to Gradient Gully! This is lesson two of our machine learning series.
+
+2
+00:00:05,956 --> 00:00:12,250
+Last time, we met Raju, who learned to pick sweet mangoes from experience. Today we slow
+
+3
+00:00:12,250 --> 00:00:18,614
+down, and look inside that one word. Learning. What really happens when a machine learns?
+
+4
+00:00:20,314 --> 00:00:25,691
+Tara is two years old. Every evening, she walks down the street with her grandfather.
+
+5
+00:00:26,071 --> 00:00:32,709
+One day, a brown dog comes by, wagging its tail. Her grandfather points at it, and says,
+
+6
+00:00:32,709 --> 00:00:35,424
+look, a dog. Tara is delighted. Dog!
+
+7
+00:00:35,804 --> 00:00:39,036
+The next day, a goat walks past. It has four
+
+8
+00:00:39,036 --> 00:00:42,929
+legs, and a tail. Tara points at it, and shouts, dog!
+
+9
+00:00:43,309 --> 00:00:46,844
+Her grandfather laughs, and says, no, that one is a goat.
+
+10
+00:00:47,224 --> 00:00:52,870
+It is a small moment. But almost everything about machine learning is hiding inside it.
+
+11
+00:00:54,200 --> 00:00:56,945
+Think about what happens over the next few months.
+
+12
+00:00:57,325 --> 00:01:04,029
+She sees a big dog, and hears, dog. She sees a goat, and hears, not a dog. She sees a curly
+
+13
+00:01:04,029 --> 00:01:10,586
+dog, a cat, a dog on a lead, a cow. Each time, she makes a guess, and each time, somebody
+
+14
+00:01:10,586 --> 00:01:12,575
+tells her the right answer.
+
+15
+00:01:12,955 --> 00:01:18,934
+So she gets two things. Many examples, and a correction for each one. And one day, she meets
+
+16
+00:01:18,934 --> 00:01:24,264
+a kind of dog that she has never seen before, and she says, dog. And she is right.
+
+17
+00:01:25,594 --> 00:01:31,234
+Now, did her grandfather ever sit her down, and explain the rules for being a dog?
+
+18
+00:01:31,984 --> 00:01:37,700
+No. And here is the surprising part. He probably could not do it, even if he tried.
+
+19
+00:01:38,080 --> 00:01:44,261
+So today we will try it for him. First, we write the rules by hand, and see what goes wrong.
+
+20
+00:01:44,641 --> 00:01:48,545
+Then we learn from examples, with a pencil, and then in Python.
+
+21
+00:01:49,875 --> 00:01:53,859
+Here are six animals. Three of them are dogs, and three are
+
+22
+00:01:53,859 --> 00:01:57,641
+not. Our job is to write a rule that gets all six right.
+
+23
+00:01:58,021 --> 00:02:04,367
+Rule one. If it has four legs, then it is a dog. Let us check. The dogs pass. But so do the
+
+24
+00:02:04,367 --> 00:02:07,157
+cat, the goat, and the cow. Three wrong.
+
+25
+00:02:07,537 --> 00:02:13,522
+So we add more. It must have fur, and a tail. But look, nothing has changed. The cat, the
+
+26
+00:02:13,522 --> 00:02:17,019
+goat, and the cow have those too. Still three wrong.
+
+27
+00:02:17,399 --> 00:02:23,905
+Aha! It must also bark. Now the cat, the goat, and the cow are out. But this dog here is
+
+28
+00:02:23,905 --> 00:02:29,227
+quiet. It never barks. So our rule says that it is not a dog. One wrong.
+
+29
+00:02:29,607 --> 00:02:36,190
+Fine, we add, or it wears a collar. Now the quiet dog is in. But so is the cat, who wears a
+
+30
+00:02:36,190 --> 00:02:39,372
+collar with a little bell. One wrong, again!
+
+31
+00:02:40,702 --> 00:02:45,487
+Do you see the problem? Every time we fix one mistake, we make a new one.
+
+32
+00:02:45,867 --> 00:02:52,185
+And this is not because we are bad at writing rules. People know many things that they cannot
+
+33
+00:02:52,185 --> 00:02:58,367
+fully explain. You can recognise your mother's voice on the phone in one second. Now try to
+
+34
+00:02:58,367 --> 00:03:03,869
+write down the rule for it. You cannot. So how could you type it into a computer?
+
+35
+00:03:05,569 --> 00:03:08,113
+So let us put the two ways next to each other.
+
+36
+00:03:08,493 --> 00:03:14,438
+On the left is the rule book. A person sits down, and writes every rule. And then every
+
+37
+00:03:14,438 --> 00:03:18,060
+exception. And then the exceptions to the exceptions.
+
+38
+00:03:18,440 --> 00:03:25,108
+On the right is a photo album. Nobody writes any rules here. We only collect photos, and
+
+39
+00:03:25,108 --> 00:03:30,716
+under each one, we write the right answer. Dog. Not a dog. Dog. Not a dog.
+
+40
+00:03:31,096 --> 00:03:35,965
+Now a new animal arrives. It is a kind that nobody has met before.
+
+41
+00:03:36,345 --> 00:03:41,587
+The rule book looks for a line that fits. If nobody thought of this case, it is stuck.
+
+42
+00:03:41,967 --> 00:03:48,330
+The album works differently. The machine asks, which of these does it look like most? It is
+
+43
+00:03:48,330 --> 00:03:51,617
+close to the dogs. So it says, dog. This is the
+
+44
+00:03:51,617 --> 00:03:55,883
+main idea of today. We stop explaining, and we start showing.
+
+45
+00:03:57,213 --> 00:04:03,682
+Now let us do it ourselves, with a pencil. We start very small, with just cats and dogs, and
+
+46
+00:04:03,682 --> 00:04:05,510
+just one clue. The weight.
+
+47
+00:04:05,890 --> 00:04:11,328
+In our notebook, we write one line for each animal. First its weight, and then its name.
+
+48
+00:04:11,708 --> 00:04:13,308
+A cat of three kilos.
+
+49
+00:04:13,688 --> 00:04:14,989
+A cat of four, and
+
+50
+00:04:15,369 --> 00:04:16,578
+a cat of five.
+
+51
+00:04:16,958 --> 00:04:18,864
+Then a dog of nine kilos.
+
+52
+00:04:19,244 --> 00:04:20,672
+A dog of fourteen.
+
+53
+00:04:21,052 --> 00:04:23,060
+And a big dog, of twenty five.
+
+54
+00:04:23,440 --> 00:04:29,483
+You may remember two words from the last lesson. The weight is a feature, a clue. The name is
+
+55
+00:04:29,483 --> 00:04:35,396
+the label, the right answer. And the whole notebook is called the training data, because it
+
+56
+00:04:35,396 --> 00:04:40,204
+is what the machine will train on. These numbers are made up for practice.
+
+57
+00:04:41,534 --> 00:04:47,341
+Let us stand them in a line, from the lightest to the heaviest. The machine's job is to put
+
+58
+00:04:47,341 --> 00:04:52,830
+one cut somewhere in this line. Everything to the left of the cut, it will call a cat.
+
+59
+00:04:52,830 --> 00:04:55,638
+Everything to the right, it will call a dog.
+
+60
+00:04:56,018 --> 00:05:02,056
+It does not know where the cut should go. So it starts with a poor guess. Two and a half
+
+61
+00:05:02,056 --> 00:05:07,545
+kilos. Now everything is called a dog. All three cats are wrong. Three mistakes.
+
+62
+00:05:07,925 --> 00:05:11,464
+It moves the cut to four and a half kilos. Better.
+
+63
+00:05:11,464 --> 00:05:15,215
+Only one cat is still on the wrong side. One mistake.
+
+64
+00:05:15,595 --> 00:05:19,353
+It moves again, to seven kilos. Now every cat is on
+
+65
+00:05:19,353 --> 00:05:23,405
+the left, and every dog is on the right. Zero mistakes!
+
+66
+00:05:23,785 --> 00:05:29,954
+Should it go on? Let us try eleven and a half. No, now a dog is on the wrong side. One
+
+67
+00:05:29,954 --> 00:05:32,034
+mistake. So that was too far.
+
+68
+00:05:32,414 --> 00:05:38,353
+The machine goes back to the best one, seven kilos, and keeps it. That is learning. Not
+
+69
+00:05:38,353 --> 00:05:42,245
+magic. Try, count the mistakes, and keep what works best.
+
+70
+00:05:42,625 --> 00:05:49,276
+And now a new animal comes, of eleven kilos. We never saw it before. It falls on the right
+
+71
+00:05:49,276 --> 00:05:52,380
+side of the cut. So the machine says, dog.
+
+72
+00:05:53,710 --> 00:05:56,147
+Let us give this loop its proper names.
+
+73
+00:05:56,527 --> 00:05:58,441
+First, the machine makes a guess.
+
+74
+00:05:58,821 --> 00:06:01,383
+Then it checks the guess, against the labels.
+
+75
+00:06:01,763 --> 00:06:06,994
+It counts how wrong it was. This number is often called the error, or the loss.
+
+76
+00:06:07,374 --> 00:06:10,626
+Then it adjusts itself a little. It moves the cut.
+
+77
+00:06:11,006 --> 00:06:16,909
+And then it goes round again, until the error stops getting smaller. This is called training.
+
+78
+00:06:16,909 --> 00:06:22,621
+And because every example comes with its right answer, like a teacher who corrects you, we
+
+79
+00:06:22,621 --> 00:06:28,333
+call it supervised learning. There are other ways to learn, without a teacher, and we will
+
+80
+00:06:28,333 --> 00:06:30,301
+meet them later in this series.
+
+81
+00:06:31,631 --> 00:06:38,146
+Now the same thing, in Python. Please do not worry about every sign. We start Python from
+
+82
+00:06:38,146 --> 00:06:41,074
+zero, very soon. Just look for the idea.
+
+83
+00:06:41,454 --> 00:06:44,964
+At the top are our six animals. The weight, and the name.
+
+84
+00:06:45,344 --> 00:06:51,500
+This part counts the mistakes, for any cut that you give it. If the weight is more than the
+
+85
+00:06:51,500 --> 00:06:57,521
+cut, guess dog. Otherwise, guess cat. If the guess is not the real name, add one mistake.
+
+86
+00:06:57,901 --> 00:07:01,992
+And here, we try six different cuts, and print the result for each.
+
+87
+00:07:02,372 --> 00:07:09,029
+Look at the numbers on the right. Three, two, one, zero, one, two. The mistakes go down, they
+
+88
+00:07:09,029 --> 00:07:15,686
+reach zero at seven kilos, and then they climb again. Exactly what we did by hand. And please
+
+89
+00:07:15,686 --> 00:07:21,127
+notice, we never typed that seven kilos is the answer. The examples told us.
+
+90
+00:07:22,457 --> 00:07:29,845
+That was the easy one. Now, real life arrives. Two more animals join the line. A tiny dog, of
+
+91
+00:07:29,845 --> 00:07:34,452
+only three kilos. And a very well fed cat, of eight kilos.
+
+92
+00:07:34,832 --> 00:07:41,209
+Our old cut, at seven kilos, now makes two mistakes. The tiny dog, and the heavy cat.
+
+93
+00:07:41,589 --> 00:07:47,697
+We move it to eight and a half. The heavy cat is fine now. But the tiny dog is still wrong.
+
+94
+00:07:48,077 --> 00:07:54,409
+And here is the trouble. The tiny dog weighs the same as the smallest cat. So no cut can ever
+
+95
+00:07:54,409 --> 00:08:00,673
+separate them. You can slide it all day long, and there will always be at least one mistake.
+
+96
+00:08:02,003 --> 00:08:07,866
+What would you do? You would look for a better clue. For example, the length of the nose.
+
+97
+00:08:07,866 --> 00:08:10,502
+Most dogs have a longer nose than a cat.
+
+98
+00:08:10,882 --> 00:08:17,292
+So now we have two clues for each animal. Further right means heavier. Further up means a
+
+99
+00:08:17,292 --> 00:08:23,846
+longer nose. Look at the tiny dog, on the far left. By weight, it stands with the cats. But
+
+100
+00:08:23,846 --> 00:08:26,655
+by its nose, it stands apart from them.
+
+101
+00:08:27,035 --> 00:08:29,784
+Now one simple cut, at a nose length
+
+102
+00:08:29,784 --> 00:08:34,671
+of four centimetres, separates all eight animals. Zero mistakes!
+
+103
+00:08:35,051 --> 00:08:41,668
+And a new animal, of six kilos, with a nose of seven centimetres, is clearly on the side of
+
+104
+00:08:41,668 --> 00:08:48,138
+the dogs. So remember this. When a machine does badly, the answer is often not a cleverer
+
+105
+00:08:48,138 --> 00:08:50,247
+machine. It is a better clue.
+
+106
+00:08:51,577 --> 00:08:58,055
+In real projects, we do not try the cuts ourselves. We use a ready made tool, called scikit
+
+107
+00:08:58,055 --> 00:09:01,258
+learn. You saw it for a moment in lesson one.
+
+108
+00:09:01,638 --> 00:09:07,600
+We bring in a decision tree. It is a model that is built out of cuts, just like ours.
+
+109
+00:09:07,980 --> 00:09:12,237
+Here are the clues. Weight, and nose length, for all eight animals.
+
+110
+00:09:12,617 --> 00:09:16,060
+And here are the names. Four cats, and four dogs.
+
+111
+00:09:16,440 --> 00:09:22,410
+The word, fit, does the learning. It tries many cuts, on both clues, and keeps the best one.
+
+112
+00:09:22,790 --> 00:09:25,732
+Now a nice trick. We ask the model to show us
+
+113
+00:09:25,732 --> 00:09:29,393
+what it has learned. And then we give it the new animal.
+
+114
+00:09:29,773 --> 00:09:36,286
+And look at that! It says, if the nose is four centimetres or less, then cat. More than four,
+
+115
+00:09:36,286 --> 00:09:42,310
+then dog. It ignored the weight completely, because it did not need it. So here is the
+
+116
+00:09:42,310 --> 00:09:46,862
+beautiful part. We gave examples, and the machine wrote the rule.
+
+117
+00:09:48,192 --> 00:09:51,654
+But Tara never used a weighing scale or a ruler.
+
+118
+00:09:51,654 --> 00:09:55,405
+She simply looked. Can a machine learn from a photo?
+
+119
+00:09:56,155 --> 00:10:01,379
+Yes. For a computer, a photo is a grid of tiny squares, called pixels.
+
+120
+00:10:01,759 --> 00:10:07,938
+And each square is just a number. Here, zero is black, and two hundred and fifty five is
+
+121
+00:10:07,938 --> 00:10:14,257
+white. This small picture has twelve rows of twelve, so that is one hundred and forty four
+
+122
+00:10:14,257 --> 00:10:17,486
+numbers. A photo from your phone has millions.
+
+123
+00:10:17,866 --> 00:10:24,204
+Nobody can write a rule for millions of numbers. But deep learning, which we met in lesson
+
+124
+00:10:24,204 --> 00:10:30,542
+one, can find its own useful clues in them. An edge, an ear, a nose. The loop is still the
+
+125
+00:10:30,542 --> 00:10:33,993
+same. Guess, check, count the errors, and adjust.
+
+126
+00:10:35,323 --> 00:10:41,797
+How many examples does a machine need? We made a small experiment for you, with computer made
+
+127
+00:10:41,797 --> 00:10:46,461
+cats and dogs. On purpose, we made some of them hard to tell apart.
+
+128
+00:10:46,841 --> 00:10:50,398
+With only ten examples to learn from, the model was
+
+129
+00:10:50,398 --> 00:10:54,373
+wrong on about thirteen out of every hundred new animals.
+
+130
+00:10:54,753 --> 00:10:57,647
+With twenty examples, it was wrong on eleven.
+
+131
+00:10:58,027 --> 00:11:00,879
+With fifty examples, only seven were wrong.
+
+132
+00:11:01,259 --> 00:11:03,502
+With a hundred examples, six were wrong.
+
+133
+00:11:03,882 --> 00:11:06,627
+With five hundred examples, five were wrong.
+
+134
+00:11:07,007 --> 00:11:09,663
+And with two thousand examples, about four.
+
+135
+00:11:10,043 --> 00:11:16,524
+So more examples help a lot at first, and then less and less. And notice, it never reached
+
+136
+00:11:16,524 --> 00:11:22,356
+zero. When some cats and dogs really do look alike, a few mistakes always remain.
+
+137
+00:11:23,686 --> 00:11:29,833
+Now, a very common mistake. It catches beginners, and it catches professionals too. Two
+
+138
+00:11:29,833 --> 00:11:32,870
+children practise with the same six photos.
+
+139
+00:11:33,250 --> 00:11:39,632
+Ravi learns the photos by heart. The one with the bent corner is a dog. The one with the
+
+140
+00:11:39,632 --> 00:11:43,693
+coffee stain is a goat. He gets six out of six. Perfect!
+
+141
+00:11:44,073 --> 00:11:49,601
+Tara looks at the animals themselves. She gets five out of six. So, who is better?
+
+142
+00:11:50,351 --> 00:11:56,728
+Now we show them four new photos. Ravi has nothing to remember. He gets only one right.
+
+143
+00:11:57,108 --> 00:12:03,735
+Tara gets all four. So Ravi did not learn what a dog is. He only remembered six photos. When
+
+144
+00:12:03,735 --> 00:12:10,002
+a model does this, we call it overfitting. And that is why we always keep some examples
+
+145
+00:12:10,002 --> 00:12:16,557
+hidden, and use them only for the exam. Those are called the test data. Never judge a model
+
+146
+00:12:16,557 --> 00:12:19,006
+by the photos it has already seen.
+
+147
+00:12:20,336 --> 00:12:23,234
+There is one more trap, and it is a sneaky one.
+
+148
+00:12:23,614 --> 00:12:29,231
+Suppose that every dog photo in our album was taken in a park, on green grass.
+
+149
+00:12:29,611 --> 00:12:33,252
+And every cat photo was taken at home, by the sofa.
+
+150
+00:12:33,632 --> 00:12:38,196
+Now we show the machine a new photo. A cat, standing on the grass.
+
+151
+00:12:38,576 --> 00:12:44,844
+And it says, dog! Why? Because in our album, green always meant dog. The machine did not
+
+152
+00:12:44,844 --> 00:12:51,397
+learn what a dog looks like. It learned what grass looks like. It was not stupid. It learned
+
+153
+00:12:51,397 --> 00:12:57,807
+exactly what we showed it. So show many kinds of dogs, in many places, in sun and in rain.
+
+154
+00:12:59,137 --> 00:13:02,598
+So, are rules bad, and examples good? No, not
+
+155
+00:13:02,598 --> 00:13:06,288
+at all. A good engineer knows when to use which.
+
+156
+00:13:06,668 --> 00:13:08,658
+Let us go through a few jobs.
+
+157
+00:13:09,038 --> 00:13:15,567
+Adding up a shop bill. Use a rule. The answer is always exact, and nobody wants a guess here.
+
+158
+00:13:15,947 --> 00:13:20,399
+Is this person eighteen or older? A rule. One line is enough.
+
+159
+00:13:20,779 --> 00:13:26,982
+Is this email spam? Learn from examples. Spam keeps changing its words, all the time.
+
+160
+00:13:27,362 --> 00:13:31,303
+Whose voice is this? Examples. We could never write that rule.
+
+161
+00:13:31,683 --> 00:13:38,385
+And stopping a strange payment at a bank? Often both. A fixed rule sets the daily limit, and
+
+162
+00:13:38,385 --> 00:13:41,007
+a model looks for unusual behaviour.
+
+163
+00:13:41,387 --> 00:13:47,395
+So here is a simple test. If you can write the rule on one small page, write it. If you
+
+164
+00:13:47,395 --> 00:13:51,745
+cannot, but you have many examples, then let the machine learn.
+
+165
+00:13:53,075 --> 00:13:57,063
+Time for a quick quiz. Pause the video if you need more time.
+
+166
+00:13:57,443 --> 00:14:03,941
+Question one. Which of these jobs is best done with a plain rule, and not with machine
+
+167
+00:14:03,941 --> 00:14:10,590
+learning? A, finding faces in a photo. B, understanding a spoken sentence. C, giving ten
+
+168
+00:14:10,590 --> 00:14:17,163
+percent off when a bill is above one thousand rupees. Or D, reading untidy handwriting?
+
+169
+00:14:17,913 --> 00:14:24,388
+The answer is C. The rule is short, clear, and exact. We do not need any examples for it. For
+
+170
+00:14:24,388 --> 00:14:29,957
+the other three, nobody can write down the full rule, so we learn from examples.
+
+171
+00:14:31,287 --> 00:14:37,556
+Question two. A model gets every one of its training photos right. But on new photos, it is
+
+172
+00:14:37,556 --> 00:14:41,275
+wrong half of the time. What has most likely happened?
+
+173
+00:14:42,025 --> 00:14:48,668
+Is it A, the computer is too slow? B, it remembered the photos, and did not really learn? C,
+
+174
+00:14:48,668 --> 00:14:53,072
+there were no labels? Or D, the new photos are too beautiful?
+
+175
+00:14:53,822 --> 00:15:00,179
+The answer is B. It is like Ravi. Perfect in practice, and lost in the exam. That is
+
+176
+00:15:00,179 --> 00:15:06,309
+overfitting. The usual cures are more examples, more variety, or a simpler model.
+
+177
+00:15:07,639 --> 00:15:11,464
+Well done! Let us put it all together, in five short lines.
+
+178
+00:15:11,844 --> 00:15:17,314
+With rules, a person does the explaining. With examples, a person does the showing.
+
+179
+00:15:17,694 --> 00:15:22,116
+A machine learns in a loop. Guess, check, count the errors, and adjust.
+
+180
+00:15:22,496 --> 00:15:25,848
+A better clue often helps more than a cleverer machine.
+
+181
+00:15:26,228 --> 00:15:29,286
+Always test on examples that it has never seen.
+
+182
+00:15:29,666 --> 00:15:35,097
+And it learns what you show it, and not what you meant. So choose your examples with care.
+
+183
+00:15:36,427 --> 00:15:42,691
+Here is your homework, and it is a fun one. Take two things that look a little alike. Lemons
+
+184
+00:15:42,691 --> 00:15:45,687
+and oranges, or tea spoons and table spoons.
+
+185
+00:15:46,067 --> 00:15:51,974
+Take six of them, and measure one clue, such as the length. Put them in a line, find the best
+
+186
+00:15:51,974 --> 00:15:57,818
+cut, and count the mistakes. Then test your cut on two new ones. Tell me in the comments how
+
+187
+00:15:57,818 --> 00:16:02,708
+many you got right. You will have trained a model, with nothing but a pencil!
+
+188
+00:16:04,038 --> 00:16:06,057
+Thank you for learning with me today.
+
+189
+00:16:06,437 --> 00:16:11,792
+If this lesson helped you, please like the video, share it with a friend who is just
+
+190
+00:16:11,792 --> 00:16:14,469
+starting, and subscribe to Gradient Gully.
+
+191
+00:16:14,849 --> 00:16:20,865
+In the next lesson, we go into a pizza shop that wants to stop its late deliveries, and we
+
+192
+00:16:20,865 --> 00:16:26,813
+follow a data science project from the first question to the final result. See you there!
