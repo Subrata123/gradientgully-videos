@@ -1,0 +1,779 @@
+1
+00:00:00,450 --> 00:00:06,582
+Welcome to Gradient Gully! This is lesson one of our generative AI series. You need no
+
+2
+00:00:06,582 --> 00:00:09,719
+coding, no maths, and no special background.
+
+3
+00:00:10,099 --> 00:00:13,465
+Today we answer one question. What is generative
+
+4
+00:00:13,465 --> 00:00:16,762
+AI, and how can a machine create something new?
+
+5
+00:00:18,461 --> 00:00:21,470
+Meet Meera. She runs a small restaurant, and
+
+6
+00:00:21,470 --> 00:00:24,957
+in thirty years she has tasted thousands of dishes.
+
+7
+00:00:25,337 --> 00:00:29,148
+One evening, a customer says, surprise me. All she has
+
+8
+00:00:29,148 --> 00:00:33,100
+left is a raw mango, a coconut, and some green chillies.
+
+9
+00:00:33,480 --> 00:00:36,183
+Meera thinks for a moment, and starts to cook.
+
+10
+00:00:36,563 --> 00:00:39,080
+The dish she serves is not in any cook
+
+11
+00:00:39,080 --> 00:00:42,856
+book. Nobody has made it before. And it tastes wonderful!
+
+12
+00:00:43,236 --> 00:00:46,914
+So here is my question. Where did that new dish come from?
+
+13
+00:00:48,614 --> 00:00:52,513
+It did not come from nowhere. And she did not copy it either.
+
+14
+00:00:52,893 --> 00:00:59,176
+Meera has a feeling for what goes well together. Sour likes sweet. Coconut calms the chilli.
+
+15
+00:00:59,176 --> 00:01:02,044
+She learned that from thousands of dishes.
+
+16
+00:01:02,424 --> 00:01:08,674
+Generative AI works in a very similar way. By the end of this lesson, you will know what it
+
+17
+00:01:08,674 --> 00:01:13,139
+learns, how it writes, and why it is sometimes confidently wrong.
+
+18
+00:01:14,469 --> 00:01:19,005
+First, let us separate two kinds of AI. Think of a cooking competition.
+
+19
+00:01:19,385 --> 00:01:21,265
+On one side sits the judge.
+
+20
+00:01:21,645 --> 00:01:27,274
+The judge tastes a dish, and gives an answer. Good, or not good. Seven out of ten.
+
+21
+00:01:27,654 --> 00:01:34,046
+Most of the older AI around you is like this. Is this email spam? Is this payment a fraud? It
+
+22
+00:01:34,046 --> 00:01:37,689
+looks at something, and gives it a label or a number.
+
+23
+00:01:38,069 --> 00:01:40,135
+On the other side stands the creator.
+
+24
+00:01:40,515 --> 00:01:45,582
+The creator starts with a request, and makes something that did not exist before.
+
+25
+00:01:45,962 --> 00:01:52,820
+This is generative AI. Generative simply means, it generates. It makes. A letter, a picture,
+
+26
+00:01:52,820 --> 00:01:54,833
+a tune, or a piece of code.
+
+27
+00:01:56,163 --> 00:02:02,054
+Let us make this very clear with one shop. A small online store that sells sarees.
+
+28
+00:02:02,434 --> 00:02:08,225
+On the left, we have what arrives at the shop. In the middle, what the judge kind of AI says.
+
+29
+00:02:08,225 --> 00:02:10,777
+And on the right, what the creator makes.
+
+30
+00:02:11,157 --> 00:02:15,160
+A customer writes a review. The judge kind of AI says,
+
+31
+00:02:15,160 --> 00:02:19,682
+this review is unhappy. The creator kind writes a kind reply.
+
+32
+00:02:20,062 --> 00:02:23,211
+A new photo arrives. The judge says, this is
+
+33
+00:02:23,211 --> 00:02:27,291
+a silk saree. The creator writes the product description.
+
+34
+00:02:27,671 --> 00:02:34,098
+Festival season is coming. The judge predicts, you will sell about two hundred pieces. The
+
+35
+00:02:34,098 --> 00:02:36,669
+creator designs the festival poster.
+
+36
+00:02:37,049 --> 00:02:42,508
+Do you see the difference? One gives an answer about something. The other one makes
+
+37
+00:02:42,508 --> 00:02:45,336
+something. A good business often uses both.
+
+38
+00:02:46,666 --> 00:02:49,925
+What can generative AI make today? Quite a lot.
+
+39
+00:02:50,305 --> 00:02:54,605
+It writes text. Emails, stories, summaries, and translations.
+
+40
+00:02:54,985 --> 00:02:58,303
+It makes pictures, from a description in plain words.
+
+41
+00:02:58,683 --> 00:03:02,206
+It makes sound. Voices, music, and sound effects.
+
+42
+00:03:02,586 --> 00:03:06,803
+It writes code. Whole programs, and fixes for broken ones.
+
+43
+00:03:07,183 --> 00:03:10,789
+And newer systems can mix them. You show a photo, ask
+
+44
+00:03:10,789 --> 00:03:14,462
+a question with your voice, and get an answer in text.
+
+45
+00:03:15,792 --> 00:03:19,749
+Now, how does a machine learn to create? Let us go back to Meera.
+
+46
+00:03:20,129 --> 00:03:25,997
+As a girl, she tasted everything. In every house, at every wedding, from every street stall.
+
+47
+00:03:26,377 --> 00:03:31,906
+After each dish, she played a little game. She covered her eyes, and guessed the next
+
+48
+00:03:31,906 --> 00:03:37,760
+ingredient. After mustard seeds, probably curry leaves. She checked. She was right, or she
+
+49
+00:03:37,760 --> 00:03:40,296
+was wrong, and she got a little better.
+
+50
+00:03:41,626 --> 00:03:46,222
+A language model learns with almost the same game. But with words.
+
+51
+00:03:46,602 --> 00:03:52,422
+First, we collect a huge amount of text. Books, articles, web pages, and code.
+
+52
+00:03:52,802 --> 00:03:56,359
+Then we hide the next word, and ask the machine to guess it.
+
+53
+00:03:56,739 --> 00:04:00,762
+Then we show the real word, and measure how wrong the guess was.
+
+54
+00:04:01,142 --> 00:04:06,365
+The machine changes itself a tiny bit, so that next time the guess will be better.
+
+55
+00:04:06,745 --> 00:04:12,551
+And we repeat this, billions and billions of times. At the end, we have a trained model.
+
+56
+00:04:12,931 --> 00:04:19,153
+Nobody typed in the rules of grammar. Nobody typed in what a capital city is. It picked up
+
+57
+00:04:19,153 --> 00:04:23,302
+these patterns, because they help it to guess the next word.
+
+58
+00:04:24,632 --> 00:04:29,991
+So let us watch it guess. Here is a sentence. My cup of tea is, and then, a blank.
+
+59
+00:04:30,371 --> 00:04:37,145
+The model gives every possible next word a score. Hot, forty six percent. Cold, twenty two
+
+60
+00:04:37,145 --> 00:04:41,209
+percent. Ready, eighteen percent. Empty, nine percent.
+
+61
+00:04:41,589 --> 00:04:45,810
+Purple? It is possible, but very unlikely. These numbers are
+
+62
+00:04:45,810 --> 00:04:49,258
+only an example, but this is really how it works.
+
+63
+00:04:49,638 --> 00:04:54,441
+Then it picks one word. Here it picks, hot. And that is one step of writing.
+
+64
+00:04:55,771 --> 00:05:01,579
+Just one word? Yes. And then it does the same thing again. Look. We begin with, the rain.
+
+65
+00:05:01,959 --> 00:05:08,566
+The model adds one word. Then it reads the whole line again, and adds the next. And the next.
+
+66
+00:05:08,566 --> 00:05:10,768
+Until the sentence is complete.
+
+67
+00:05:11,148 --> 00:05:17,445
+So this is the loop. Read everything so far. Score the next word. Pick one. Add it, and
+
+68
+00:05:17,445 --> 00:05:23,815
+repeat. When you see a chatbot typing its answer bit by bit, you are watching this loop.
+
+69
+00:05:24,195 --> 00:05:27,578
+In truth, it works with pieces of words, called
+
+70
+00:05:27,578 --> 00:05:31,176
+tokens. We have a full lesson on tokens very soon.
+
+71
+00:05:32,506 --> 00:05:36,293
+You may be thinking, is that all? Only guessing the next word?
+
+72
+00:05:37,043 --> 00:05:43,162
+Try this. The last line of a detective story says, and the murderer is. To guess that next
+
+73
+00:05:43,162 --> 00:05:46,562
+word well, you must have followed the whole story.
+
+74
+00:05:46,942 --> 00:05:53,465
+So a simple game, played at a giant scale, forces the machine to pick up a lot. Grammar,
+
+75
+00:05:53,465 --> 00:06:00,359
+facts, style, and even some steps of reasoning. How deeply it understands is still debated by
+
+76
+00:06:00,359 --> 00:06:03,620
+scientists. But the results are very useful.
+
+77
+00:06:04,950 --> 00:06:08,635
+Many people ask, is it simply copying from the internet?
+
+78
+00:06:08,635 --> 00:06:11,990
+It is a fair question. Let us look at it carefully.
+
+79
+00:06:12,370 --> 00:06:14,915
+A search engine is like a librarian.
+
+80
+00:06:15,295 --> 00:06:18,849
+You ask, and it finds a page that somebody already wrote.
+
+81
+00:06:19,229 --> 00:06:22,806
+If the page does not exist, it cannot show it to you.
+
+82
+00:06:23,186 --> 00:06:25,813
+A generative model is more like Meera.
+
+83
+00:06:26,193 --> 00:06:31,569
+She does not carry the cook books in her pocket. She carries the patterns that she learned.
+
+84
+00:06:31,949 --> 00:06:38,532
+So the sentence it writes is usually new, built word by word. But not always. If it saw the
+
+85
+00:06:38,532 --> 00:06:44,969
+same passage again and again, it can repeat it almost exactly. So for serious work, check
+
+86
+00:06:44,969 --> 00:06:50,033
+that the text is truly your own, and respect the work of other people.
+
+87
+00:06:51,363 --> 00:06:57,318
+Here is something else that surprises people. Ask the same question twice, and you may get
+
+88
+00:06:57,318 --> 00:06:59,104
+two different answers. Why?
+
+89
+00:06:59,854 --> 00:07:04,836
+Remember the scores. The model does not always have to take the top word.
+
+90
+00:07:05,216 --> 00:07:10,222
+If it always takes the safest word, the writing is steady, but a little boring.
+
+91
+00:07:10,602 --> 00:07:13,449
+That is good for a bill, a form, or a summary.
+
+92
+00:07:13,829 --> 00:07:19,311
+If it sometimes takes the second or third choice, the writing becomes more surprising.
+
+93
+00:07:19,691 --> 00:07:26,371
+That is good for a poem, or for ideas for a birthday party. The setting that controls this is
+
+94
+00:07:26,371 --> 00:07:30,825
+often called temperature. Low is careful. High is adventurous.
+
+95
+00:07:32,155 --> 00:07:36,770
+And what about pictures? The game is different, but the spirit is the same.
+
+96
+00:07:37,150 --> 00:07:42,734
+Many picture models begin with pure noise, like an old television with no signal.
+
+97
+00:07:43,114 --> 00:07:49,512
+Then they clean it, step by step, guided by your words. A cat on a red bicycle. Slowly, the
+
+98
+00:07:49,512 --> 00:07:52,957
+cat appears. They learned this by practising on a
+
+99
+00:07:52,957 --> 00:07:56,542
+huge number of pictures that were covered in noise.
+
+100
+00:07:57,872 --> 00:08:01,809
+Now let us clear up four words that people mix up all the time.
+
+101
+00:08:02,189 --> 00:08:08,763
+A foundation model is a very large model, trained once on a huge amount of data, and then
+
+102
+00:08:08,763 --> 00:08:13,786
+used for many different jobs. Like a chef with solid basic training.
+
+103
+00:08:14,166 --> 00:08:22,086
+A large language model, or LLM, is a foundation model for language. Claude, GPT, Gemini, and
+
+104
+00:08:22,086 --> 00:08:25,012
+Llama are families of such models.
+
+105
+00:08:25,392 --> 00:08:32,739
+A chatbot is the app that you talk to. ChatGPT is an app. The model is the engine inside it.
+
+106
+00:08:32,739 --> 00:08:34,815
+The car is not the engine.
+
+107
+00:08:35,195 --> 00:08:37,824
+And a prompt is what you type. It is your
+
+108
+00:08:37,824 --> 00:08:41,416
+order to the kitchen. A clear order gives a better dish.
+
+109
+00:08:42,746 --> 00:08:44,975
+Let us see how much the order matters.
+
+110
+00:08:45,355 --> 00:08:46,795
+Here is a weak prompt.
+
+111
+00:08:47,175 --> 00:08:50,157
+Write a message to my customer. The model has
+
+112
+00:08:50,157 --> 00:08:54,266
+to guess everything. Which customer? About what? In what tone?
+
+113
+00:08:55,016 --> 00:08:56,571
+And here is a strong one.
+
+114
+00:08:56,951 --> 00:09:02,143
+Write a short, polite message to a customer, whose saree will arrive two days late.
+
+115
+00:09:02,523 --> 00:09:08,794
+Say sorry, and offer free delivery next time. It is the same model, but the result is far
+
+116
+00:09:08,794 --> 00:09:11,965
+better. We have a whole module on this skill.
+
+117
+00:09:13,295 --> 00:09:19,302
+And here is a secret. The first answer is rarely the best one. Good users work in rounds,
+
+118
+00:09:19,302 --> 00:09:22,475
+just as you would with a helper in the kitchen.
+
+119
+00:09:22,855 --> 00:09:28,450
+Suppose you need a speech for your sister's wedding. First, you ask. Write a two minute
+
+120
+00:09:28,450 --> 00:09:30,443
+speech for my sister's wedding.
+
+121
+00:09:30,823 --> 00:09:34,468
+You read it. It is polite, but it could be about anybody.
+
+122
+00:09:34,848 --> 00:09:41,112
+So you add real details. She taught me to ride a bicycle, and she still laughs at my cooking.
+
+123
+00:09:41,492 --> 00:09:45,697
+Then you guide the style. Make it warmer, and use shorter sentences.
+
+124
+00:09:46,077 --> 00:09:51,392
+And finally, you add your own touch, and you say it aloud. Now it sounds like you.
+
+125
+00:09:51,772 --> 00:09:54,630
+Three or four rounds, and five minutes. The
+
+126
+00:09:54,630 --> 00:09:58,019
+machine gave you speed. The memories came from you.
+
+127
+00:09:59,349 --> 00:10:03,356
+Now let us build a tiny text generator, in Python. Do
+
+128
+00:10:03,356 --> 00:10:07,590
+not worry about each word of code. Just follow the idea.
+
+129
+00:10:07,970 --> 00:10:12,714
+Here is our training text. It is tiny. Three short facts about tea.
+
+130
+00:10:13,094 --> 00:10:18,178
+Now the machine reads it, and for each word, it notes down which words came next.
+
+131
+00:10:18,558 --> 00:10:23,758
+After the word, tea, what did it see? It saw, is, two times, and, with, one time.
+
+132
+00:10:24,138 --> 00:10:27,030
+Now we let it write. We start with, tea. It
+
+133
+00:10:27,030 --> 00:10:30,662
+takes the most common next word, adds it, and repeats.
+
+134
+00:10:31,042 --> 00:10:37,592
+And it writes, tea is hot. It guessed one word at a time, from patterns that it counted. Real
+
+135
+00:10:37,592 --> 00:10:43,791
+language models use huge neural networks in place of counting. But the loop is the same.
+
+136
+00:10:45,121 --> 00:10:50,657
+Who is using this in real life? Not only programmers. Let us meet four people.
+
+137
+00:10:51,037 --> 00:10:54,964
+A teacher asks for ten practice questions on fractions, at
+
+138
+00:10:54,964 --> 00:10:58,823
+three levels. She checks each one, and drops two of them.
+
+139
+00:10:59,203 --> 00:11:05,580
+A shop owner writes his product list once, and gets it in three languages. A friend reads the
+
+140
+00:11:05,580 --> 00:11:07,980
+translations before he prints them.
+
+141
+00:11:08,360 --> 00:11:11,919
+A programmer asks why her code is failing. She gets
+
+142
+00:11:11,919 --> 00:11:15,408
+a likely reason in seconds, and then she tests it.
+
+143
+00:11:15,788 --> 00:11:20,722
+And an office worker turns a long meeting note into five clear action points.
+
+144
+00:11:21,102 --> 00:11:27,046
+Did you notice the pattern? In every story, the machine makes the draft, and a person checks
+
+145
+00:11:27,046 --> 00:11:30,471
+it. Please remember that, because of what comes next.
+
+146
+00:11:31,801 --> 00:11:37,855
+Now for the most important part of this lesson. Please do not skip it. Generative AI can be
+
+147
+00:11:37,855 --> 00:11:40,050
+wrong, and sound completely sure.
+
+148
+00:11:40,430 --> 00:11:46,567
+Suppose you ask for a book about your small village. Perhaps no such book exists. But the
+
+149
+00:11:46,567 --> 00:11:52,843
+model knows what a book title looks like. So it may give you a lovely title, an author, and
+
+150
+00:11:52,843 --> 00:11:54,636
+even a year. All invented.
+
+151
+00:11:55,016 --> 00:11:58,956
+This is called a hallucination. Remember, it was trained
+
+152
+00:11:58,956 --> 00:12:02,545
+to write what is likely. Likely is not always true.
+
+153
+00:12:03,875 --> 00:12:07,072
+So how do we use it safely? Four simple habits.
+
+154
+00:12:07,452 --> 00:12:10,664
+One. Check the facts. Names, numbers, dates, and
+
+155
+00:12:10,664 --> 00:12:13,809
+quotes. Most of all for health, money, and law.
+
+156
+00:12:14,189 --> 00:12:21,014
+Two. Give it the source. Paste in the document, and ask it to answer only from that. Later,
+
+157
+00:12:21,014 --> 00:12:24,014
+we will automate this. It is called RAG.
+
+158
+00:12:24,394 --> 00:12:30,995
+Three. Protect private things. Do not paste passwords, or a customer's personal details, into
+
+159
+00:12:30,995 --> 00:12:33,053
+a tool that you do not trust.
+
+160
+00:12:33,433 --> 00:12:39,247
+Four. Stay the chef. Let it make the first draft. You taste it, you fix it, and you decide.
+
+161
+00:12:40,577 --> 00:12:43,853
+Before the quiz, here is where this series will take you.
+
+162
+00:12:44,233 --> 00:12:46,827
+First, we understand how the model works.
+
+163
+00:12:47,207 --> 00:12:49,091
+Then we learn to prompt it well.
+
+164
+00:12:49,471 --> 00:12:54,078
+Then we connect it to your own documents, so that it can answer from facts.
+
+165
+00:12:54,458 --> 00:12:57,166
+Then we give it tools, so that it can act.
+
+166
+00:12:57,166 --> 00:13:01,036
+It can search, calculate, and book. That is called an agent.
+
+167
+00:13:01,416 --> 00:13:05,526
+And finally, many agents work together as a team, safely,
+
+168
+00:13:05,526 --> 00:13:09,491
+in the real world. You will build all of this yourself.
+
+169
+00:13:10,821 --> 00:13:14,859
+Time for a quick quiz. Pause the video if you want more time.
+
+170
+00:13:15,239 --> 00:13:22,254
+Question one. Which of these is generative AI? A, a system that marks an email as spam. B, a
+
+171
+00:13:22,254 --> 00:13:29,116
+system that predicts tomorrow's temperature. C, a system that writes a bedtime story about
+
+172
+00:13:29,116 --> 00:13:33,005
+your cat. Or D, a system that reads a number plate?
+
+173
+00:13:33,755 --> 00:13:39,926
+The answer is C. It makes something new. The other three give a label, a number, or a reading
+
+174
+00:13:39,926 --> 00:13:43,974
+of something that is already there. Well done, if you got it!
+
+175
+00:13:45,304 --> 00:13:51,529
+Question two. A chatbot gives you the name of a court case, with a date. It sounds perfect,
+
+176
+00:13:51,529 --> 00:13:54,607
+but no such case exists. Why did this happen?
+
+177
+00:13:55,357 --> 00:14:01,423
+Is it A, the internet was slow? B, it wrote what looked likely, not what was checked? C, it
+
+178
+00:14:01,423 --> 00:14:05,089
+wanted to trick you? Or D, your question was too short?
+
+179
+00:14:05,839 --> 00:14:11,679
+The answer is B. It wrote something likely, and nobody checked it. It has no wish to trick
+
+180
+00:14:11,679 --> 00:14:14,210
+you. And that is why you stay the chef.
+
+181
+00:14:15,540 --> 00:14:19,422
+Excellent. Let us put it all together, in five short lines.
+
+182
+00:14:19,802 --> 00:14:24,616
+Generative AI makes new things. Text, pictures, sound, and code.
+
+183
+00:14:24,996 --> 00:14:31,112
+It learned patterns from a huge number of examples, like Meera and her thousands of dishes.
+
+184
+00:14:31,492 --> 00:14:36,941
+A language model writes one small piece at a time, by scoring what could come next.
+
+185
+00:14:37,321 --> 00:14:42,537
+The model is the engine. The chatbot is the app. The prompt is your order.
+
+186
+00:14:42,917 --> 00:14:46,966
+And it can be confidently wrong. So taste before you serve.
+
+187
+00:14:48,296 --> 00:14:51,949
+Here is your homework. It takes five minutes, and it is fun.
+
+188
+00:14:52,329 --> 00:14:58,349
+Open any AI assistant, and ask the same question three times, in three new chats. For
+
+189
+00:14:58,349 --> 00:15:04,723
+example, give me a name for my tea stall. What stayed the same? What changed? Now you know
+
+190
+00:15:04,723 --> 00:15:08,264
+why! Tell me your funniest answer in the comments.
+
+191
+00:15:09,594 --> 00:15:11,610
+Thank you for learning with me today.
+
+192
+00:15:11,990 --> 00:15:18,097
+If this lesson made things clear, please like the video, share it with a friend who uses a
+
+193
+00:15:18,097 --> 00:15:20,880
+chatbot, and subscribe to Gradient Gully.
+
+194
+00:15:21,260 --> 00:15:27,529
+In the next lesson, we travel from the humble keyboard on your phone, all the way to ChatGPT.
+
+195
+00:15:27,529 --> 00:15:30,428
+Keep walking down the gully. See you there!
