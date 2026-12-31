@@ -1,0 +1,811 @@
+1
+00:00:00,450 --> 00:00:06,080
+Welcome back to Gradient Gully! This is lesson three of our generative AI series.
+
+2
+00:00:06,460 --> 00:00:13,164
+Last time, we saw how the little keyboard on your phone grew up to become ChatGPT. The game
+
+3
+00:00:13,164 --> 00:00:20,016
+was always the same. Guess the next word. Today we open up one single guess, and look inside.
+
+4
+00:00:21,346 --> 00:00:27,026
+It is one o'clock at night, in a student hostel. Tomorrow there is an exam. Arjun and Nila
+
+5
+00:00:27,026 --> 00:00:30,812
+have been friends since school, and they are still studying.
+
+6
+00:00:31,192 --> 00:00:36,097
+Arjun closes his eyes, and says, I am so sleepy. Let us make some …
+
+7
+00:00:36,477 --> 00:00:39,406
+And before he can finish, Nila says, coffee!
+
+8
+00:00:39,786 --> 00:00:43,706
+She was right. She did not read his mind. So how did she know?
+
+9
+00:00:45,406 --> 00:00:50,572
+Think about what happened in her head. She heard the clues. Sleepy. Night. Make some.
+
+10
+00:00:50,952 --> 00:00:56,010
+Some words felt likely, like coffee, or tea. Some felt silly, like petrol.
+
+11
+00:00:56,390 --> 00:01:02,315
+And she said the one that felt best. A language model does something similar. But it uses
+
+12
+00:01:02,315 --> 00:01:05,511
+numbers in place of feelings. By the end of this
+
+13
+00:01:05,511 --> 00:01:09,240
+lesson, you will be able to do its calculation yourself.
+
+14
+00:01:10,570 --> 00:01:13,701
+Let us look at the feeling as a picture. Taller
+
+15
+00:01:13,701 --> 00:01:17,432
+bar, better chance. The numbers here are my own example.
+
+16
+00:01:17,812 --> 00:01:24,404
+First, Arjun only says, let us make some. That could be anything. Tea, coffee, noodles, or
+
+17
+00:01:24,404 --> 00:01:26,455
+noise. All the bars are low.
+
+18
+00:01:26,835 --> 00:01:32,995
+Now one clue in front. I am so sleepy. Look at coffee! It shoots up, and noise goes down.
+
+19
+00:01:33,375 --> 00:01:37,820
+Change the clue. We won the match! Let us make some, noise. Of course.
+
+20
+00:01:38,200 --> 00:01:42,254
+And once more. It is so hot today. Now, lemonade wins.
+
+21
+00:01:42,634 --> 00:01:49,179
+The last four words were the same every time. Only the beginning changed, and it moved every
+
+22
+00:01:49,179 --> 00:01:52,593
+bar. This text that comes before the blank has a
+
+23
+00:01:52,593 --> 00:01:56,791
+name. It is called the context. More context, better guess.
+
+24
+00:01:58,121 --> 00:02:03,946
+Now, here is the first big difference between Nila and the machine. Nila thought of two or
+
+25
+00:02:03,946 --> 00:02:09,124
+three words. The machine has a fixed list of words, and it looks at all of them.
+
+26
+00:02:09,504 --> 00:02:15,258
+Imagine a huge wall, with every word it knows. This is only a tiny corner of it.
+
+27
+00:02:15,638 --> 00:02:22,504
+For every guess, each word on the wall gets its own score. Coffee is bright. Soup and popcorn
+
+28
+00:02:22,504 --> 00:02:26,713
+are fine. Zebra stays dark. But even zebra gets a number!
+
+29
+00:02:27,093 --> 00:02:35,210
+How big is the wall? For GPT-2, a model from 2019, it had 50,257 pieces. Newer models often
+
+30
+00:02:35,210 --> 00:02:43,416
+have a hundred thousand or more. This list is called the vocabulary. And yes, I said pieces,
+
+31
+00:02:43,416 --> 00:02:47,430
+not words. Many are only parts of words. That
+
+32
+00:02:47,430 --> 00:02:51,801
+is our next lesson, so today we simply say words.
+
+33
+00:02:53,131 --> 00:02:56,806
+So what happens inside one guess? Five small steps.
+
+34
+00:02:57,186 --> 00:03:01,849
+One. It reads the whole context. Every word that is there so far.
+
+35
+00:03:02,229 --> 00:03:08,299
+Two. It turns the words into numbers, and pushes them through the network. Millions or
+
+36
+00:03:08,299 --> 00:03:14,228
+billions of tiny dials take part. We met them last time. They are called parameters.
+
+37
+00:03:14,608 --> 00:03:21,350
+Three. Out come the scores. One raw score for each word in the vocabulary. The proper name
+
+38
+00:03:21,350 --> 00:03:23,373
+for a raw score is a logit.
+
+39
+00:03:23,753 --> 00:03:26,628
+Four. The scores are turned into percentages.
+
+40
+00:03:27,008 --> 00:03:33,352
+And five. One word is picked. That is all. How the network finds good scores is a longer
+
+41
+00:03:33,352 --> 00:03:36,452
+story, and we will take our time with it in
+
+42
+00:03:36,452 --> 00:03:40,634
+lessons five, six, and seven. Today, we follow the scores.
+
+43
+00:03:41,964 --> 00:03:49,105
+Let us do step four by hand. Suppose that the model has only four words on its wall. Arjun is
+
+44
+00:03:49,105 --> 00:03:51,946
+sleepy, and out come four raw scores.
+
+45
+00:03:52,326 --> 00:03:59,158
+Coffee gets four. Tea gets three. Lemonade gets two. And petrol gets minus two. A score can
+
+46
+00:03:59,158 --> 00:04:03,813
+be any number, even below zero. So it is not yet a percentage.
+
+47
+00:04:04,193 --> 00:04:11,007
+First, we make each score grow. The rule is simple. One more point means about two point
+
+48
+00:04:11,007 --> 00:04:17,898
+seven times bigger. Coffee becomes fifty four point six. Tea, twenty point one. Lemonade,
+
+49
+00:04:17,898 --> 00:04:23,937
+seven point four. And petrol, only zero point one. Now, nothing is below zero.
+
+50
+00:04:24,317 --> 00:04:27,117
+Second, add them all. Eighty two point two.
+
+51
+00:04:27,497 --> 00:04:33,819
+Third, divide each one by this total. Coffee gets sixty six percent. Tea, twenty four.
+
+52
+00:04:33,819 --> 00:04:40,654
+Lemonade, nine. And petrol, almost nothing. Together, they make one hundred percent. You have
+
+53
+00:04:40,654 --> 00:04:45,359
+just calculated a function called softmax. Almost every language
+
+54
+00:04:45,359 --> 00:04:48,740
+model uses it, at the last step of each guess.
+
+55
+00:04:50,070 --> 00:04:53,032
+That was the easy one. Now a harder one, and a
+
+56
+00:04:53,032 --> 00:04:56,895
+small puzzle. What happens when a clue points the other way?
+
+57
+00:04:57,645 --> 00:05:02,762
+Here is our result from before. Coffee is far ahead, with sixty six percent.
+
+58
+00:05:03,142 --> 00:05:09,493
+But now Arjun says one more thing. The coffee jar is empty. The words, sleepy, and, make
+
+59
+00:05:09,493 --> 00:05:16,060
+some, are still there. But this new clue changes the scores. Suppose that coffee falls from
+
+60
+00:05:16,060 --> 00:05:22,410
+four to zero, and tea climbs to four. We do the same sum again. Tea, eighty six percent.
+
+61
+00:05:22,410 --> 00:05:25,585
+Lemonade, twelve. And coffee, less than two!
+
+62
+00:05:25,965 --> 00:05:32,220
+Did you see how hard coffee fell? It lost only four points. But each point counts almost
+
+63
+00:05:32,220 --> 00:05:38,474
+three times. So a small change in the score can make a big change in the percentage. And
+
+64
+00:05:38,474 --> 00:05:43,235
+nobody wrote a rule that says, if the jar is empty, then offer tea.
+
+65
+00:05:44,565 --> 00:05:49,007
+Shall we check our sum in Python? As always, just follow the idea.
+
+66
+00:05:49,387 --> 00:05:50,937
+Here are the four scores.
+
+67
+00:05:51,317 --> 00:05:58,004
+This small function is softmax. The word, exp, makes every score grow. Then we add them up.
+
+68
+00:05:58,004 --> 00:06:00,723
+Then we divide each one by the total.
+
+69
+00:06:01,103 --> 00:06:02,766
+And now we print the shares.
+
+70
+00:06:03,146 --> 00:06:09,755
+Sixty six point four. Twenty four point four. Nine. And zero point two. The same as our
+
+71
+00:06:09,755 --> 00:06:16,441
+result on paper. In a real model, this list would have a hundred thousand lines, and not
+
+72
+00:06:16,441 --> 00:06:18,720
+four. But the sum is the same.
+
+73
+00:06:20,050 --> 00:06:24,511
+Now we have percentages. But we still need one word. So who picks?
+
+74
+00:06:25,261 --> 00:06:31,627
+The simplest way is to always take the biggest. But there is another way. Put the shares on a
+
+75
+00:06:31,627 --> 00:06:35,529
+wheel. Coffee gets a big slice, and lemonade a small one.
+
+76
+00:06:35,909 --> 00:06:41,773
+Let us spin it. Round and round it goes. And it stops at, coffee! That is no surprise.
+
+77
+00:06:42,153 --> 00:06:45,643
+And once more. Round it goes. This time, it stops
+
+78
+00:06:45,643 --> 00:06:49,062
+at tea. That is less likely, but it is possible.
+
+79
+00:06:49,442 --> 00:06:56,189
+Now I let the computer spin it one hundred times. Coffee came sixty eight times. Tea, twenty
+
+80
+00:06:56,189 --> 00:07:02,935
+two times. Lemonade, ten. And petrol, never. So it is not a wild guess. The likely words win
+
+81
+00:07:02,935 --> 00:07:09,535
+most of the time. This is called sampling. And now you know why the same question can give
+
+82
+00:07:09,535 --> 00:07:11,441
+you two different answers.
+
+83
+00:07:12,771 --> 00:07:18,641
+In lesson one, I told you about a setting called temperature. Now I can show you what it
+
+84
+00:07:18,641 --> 00:07:22,177
+really does. It changes the wheel, before we spin it.
+
+85
+00:07:22,557 --> 00:07:26,456
+At one, nothing changes. Coffee has sixty six percent.
+
+86
+00:07:26,836 --> 00:07:32,648
+Turn it down to a half. Now the big gets bigger. Coffee has eighty seven percent, and
+
+87
+00:07:32,648 --> 00:07:37,092
+lemonade is nearly gone. The writing becomes careful, and steady.
+
+88
+00:07:37,472 --> 00:07:43,803
+Turn it up to two. The bars come closer together. Lemonade has eighteen percent, and even
+
+89
+00:07:43,803 --> 00:07:49,991
+petrol gets a small chance! The writing becomes adventurous. And if you go too high, it
+
+90
+00:07:49,991 --> 00:07:53,761
+becomes nonsense. How does it work? Very simple. Each
+
+91
+00:07:53,761 --> 00:07:57,958
+score is divided by the temperature, before the sum begins.
+
+92
+00:07:59,288 --> 00:08:02,696
+So far we have only one word. But a chatbot gives
+
+93
+00:08:02,696 --> 00:08:06,451
+you whole pages. Where do they come from? From a loop.
+
+94
+00:08:06,831 --> 00:08:13,035
+Watch one round slowly. It reads everything so far. It scores every word. It makes the
+
+95
+00:08:13,035 --> 00:08:19,240
+percentages, and picks one. And then the new word goes to the end of the line. Coffee.
+
+96
+00:08:19,620 --> 00:08:25,660
+And now it begins again! It reads the whole line, with coffee in it, and picks, and. Then
+
+97
+00:08:25,660 --> 00:08:29,529
+again, finish. The. Last. Chapter. And then, a full stop.
+
+98
+00:08:29,909 --> 00:08:36,114
+Each new word becomes part of the context for the next guess. A real model also has a special
+
+99
+00:08:36,114 --> 00:08:42,319
+sign that means, I am finished. When it picks that sign, the answer stops. So when you see an
+
+100
+00:08:42,319 --> 00:08:46,857
+answer appear bit by bit on your screen, you are watching this loop.
+
+101
+00:08:48,187 --> 00:08:54,243
+And this has a surprising result. One small pick can change everything that comes after it.
+
+102
+00:08:54,623 --> 00:08:57,616
+We begin with the same words. Let us make some.
+
+103
+00:08:57,996 --> 00:09:03,732
+If the wheel stops at coffee, the next guesses follow coffee. And finish the last chapter.
+
+104
+00:09:04,112 --> 00:09:09,396
+If it stops at tea, the evening goes another way. And sit on the roof for a while.
+
+105
+00:09:09,776 --> 00:09:13,921
+And if it stops at noise? Well. And wake up the whole hostel!
+
+106
+00:09:14,301 --> 00:09:20,316
+In this simple loop, the machine does not go back and rub out a word. It has to go on from
+
+107
+00:09:20,316 --> 00:09:26,532
+what it already wrote. That is one reason why a wrong start can lead to a long, wrong answer.
+
+108
+00:09:26,532 --> 00:09:32,681
+If that happens to you, do not argue for too long. Start a new chat, with a better question.
+
+109
+00:09:34,011 --> 00:09:40,379
+Now you may ask, does it really live only from word to word, with no plan at all? That is a
+
+110
+00:09:40,379 --> 00:09:44,578
+good question, and the honest answer is a little surprising.
+
+111
+00:09:44,958 --> 00:09:51,258
+In 2025, researchers at Anthropic looked inside their model Claude, while it wrote a poem
+
+112
+00:09:51,258 --> 00:09:57,699
+with rhymes. They found that it was already preparing the rhyming word, before it began the
+
+113
+00:09:57,699 --> 00:10:04,211
+line. So it writes one word at a time. But the scores for this word can already carry a plan
+
+114
+00:10:04,211 --> 00:10:07,962
+for later words. Scientists are still exploring this.
+
+115
+00:10:09,292 --> 00:10:15,706
+Next question. Nila knows Arjun from a thousand evenings. But who taught the machine to give
+
+116
+00:10:15,706 --> 00:10:19,610
+good scores? Nobody typed them in. It practised. And you
+
+117
+00:10:19,610 --> 00:10:23,305
+can play the same game, with any book, and your hand.
+
+118
+00:10:23,685 --> 00:10:27,263
+Cover the next word. The early bird catches the, something.
+
+119
+00:10:27,643 --> 00:10:32,133
+Now the untrained machine guesses. Bus gets forty percent.
+
+120
+00:10:32,133 --> 00:10:35,462
+Worm, only twenty five. It has no idea yet.
+
+121
+00:10:35,842 --> 00:10:39,435
+Take your hand away. The real word is, worm! So the
+
+122
+00:10:39,435 --> 00:10:43,733
+book itself gives the right answer. We do not need a teacher.
+
+123
+00:10:44,113 --> 00:10:47,707
+Now the machine turns all its dials, just a tiny
+
+124
+00:10:47,707 --> 00:10:51,451
+bit, so that worm goes up, and the others go down.
+
+125
+00:10:51,831 --> 00:10:57,876
+And then, the next line, and the next book. After a huge number of such small steps, it is
+
+126
+00:10:57,876 --> 00:11:03,989
+almost sure. And because it practised on so many different sentences, it can also give good
+
+127
+00:11:03,989 --> 00:11:07,011
+scores for a sentence that it has never seen.
+
+128
+00:11:08,341 --> 00:11:14,432
+But how does the machine know how wrong it was? It measures its surprise. How surprised were
+
+129
+00:11:14,432 --> 00:11:16,551
+you, when you saw the real word?
+
+130
+00:11:17,301 --> 00:11:20,966
+If you gave the real word ninety percent, there is
+
+131
+00:11:20,966 --> 00:11:24,997
+almost no surprise. The penalty is only zero point one.
+
+132
+00:11:25,377 --> 00:11:28,293
+With fifty percent, it is zero point seven.
+
+133
+00:11:28,673 --> 00:11:30,827
+With ten percent, two point three.
+
+134
+00:11:31,207 --> 00:11:36,248
+And if you gave it only one percent, the penalty is four point six. Ouch!
+
+135
+00:11:36,628 --> 00:11:42,919
+The proper name for this penalty is the loss. And training has one simple goal. Make the
+
+136
+00:11:42,919 --> 00:11:48,353
+average loss small. In other words, be less and less surprised by real text.
+
+137
+00:11:49,683 --> 00:11:55,778
+Let us watch a tiny machine learn, for real. Nila keeps a diary of ten late evenings.
+
+138
+00:11:56,158 --> 00:12:02,449
+Six times, they made coffee. Three times, tea. And once, lemonade. And look at the scores.
+
+139
+00:12:02,449 --> 00:12:06,153
+They all start at zero, so the machine knows nothing.
+
+140
+00:12:06,533 --> 00:12:12,737
+Now it reads the diary, two hundred times. For each evening, it makes its guess, and then it
+
+141
+00:12:12,737 --> 00:12:16,042
+looks at the real word. The real word gets pushed
+
+142
+00:12:16,042 --> 00:12:19,346
+up a little. The others get pushed down a little.
+
+143
+00:12:19,726 --> 00:12:21,501
+Then we print what it believes.
+
+144
+00:12:21,881 --> 00:12:28,414
+Fifty eight percent for coffee. Thirty two for tea. Ten for lemonade. And under one percent
+
+145
+00:12:28,414 --> 00:12:34,876
+for petrol. We never told it, six out of ten. It came close to it by itself, only by being
+
+146
+00:12:34,876 --> 00:12:38,465
+less surprised, step by step. A big model does the
+
+147
+00:12:38,465 --> 00:12:42,486
+same with billions of dials, and with the whole context.
+
+148
+00:12:43,816 --> 00:12:50,378
+And now, the most common mistake. People see a high percentage, and they think, so it must be
+
+149
+00:12:50,378 --> 00:12:55,176
+true. No! Look at this sentence. The capital of Australia is, blank.
+
+150
+00:12:55,556 --> 00:13:02,219
+Imagine a small, badly trained model. It gives Sydney forty eight percent. Because Sydney is
+
+151
+00:13:02,219 --> 00:13:07,434
+the famous city, and it is close to the word Australia in so many texts.
+
+152
+00:13:07,814 --> 00:13:12,326
+It gives Canberra forty two percent. But Canberra is the right answer!
+
+153
+00:13:12,706 --> 00:13:18,730
+And a little for Melbourne. These are example numbers, and a good modern model gets this one
+
+154
+00:13:18,730 --> 00:13:20,564
+right. But the lesson stays.
+
+155
+00:13:20,944 --> 00:13:27,129
+The percentage does not say, this is true. It says, this word fits here, going by the text
+
+156
+00:13:27,129 --> 00:13:30,565
+that I learned from. Often that is the same thing.
+
+157
+00:13:30,565 --> 00:13:34,894
+But not always. So for names, dates, and numbers, please check.
+
+158
+00:13:36,224 --> 00:13:40,260
+So let us put the two side by side. Nila, and the machine.
+
+159
+00:13:40,640 --> 00:13:42,020
+Nila is a friend.
+
+160
+00:13:42,400 --> 00:13:47,777
+She uses more than words. She sees his tired face, and she remembers last night.
+
+161
+00:13:48,157 --> 00:13:50,268
+And she knows what coffee tastes like.
+
+162
+00:13:50,648 --> 00:13:52,887
+The machine is a language model.
+
+163
+00:13:53,267 --> 00:13:59,125
+It has only the context. If it is not in there, the machine cannot use it for this guess.
+
+164
+00:13:59,505 --> 00:14:05,306
+But it has practised on more text than any person could ever read. So this gives you a very
+
+165
+00:14:05,306 --> 00:14:09,578
+practical tip. Tell it the things that a friend would already know.
+
+166
+00:14:10,908 --> 00:14:15,084
+Let us use that tip right away. You want to write a birthday message.
+
+167
+00:14:15,464 --> 00:14:19,958
+On the left is what you type, and on the right, what happens to the bars.
+
+168
+00:14:20,338 --> 00:14:26,284
+Write a birthday message. A thousand different words could come next. The bars are low and
+
+169
+00:14:26,284 --> 00:14:28,662
+flat, so you get something ordinary.
+
+170
+00:14:29,042 --> 00:14:33,701
+For my grandfather. Now some bars rise. Grandpa, health, love.
+
+171
+00:14:34,081 --> 00:14:37,801
+He is turning eighty, and he loves cricket. Now words
+
+172
+00:14:37,801 --> 00:14:41,451
+like innings, and eighty not out, get a real chance.
+
+173
+00:14:41,831 --> 00:14:48,082
+And, two funny lines, please. Now even the length and the tone are in the context. Your
+
+174
+00:14:48,082 --> 00:14:52,322
+prompt does not give orders to a person. It moves the bars.
+
+175
+00:14:53,652 --> 00:14:57,640
+Time for a quick quiz. Pause the video if you need more time.
+
+176
+00:14:58,020 --> 00:15:04,635
+Question one, and this one needs a little thinking. A model has three words. Idli has a score
+
+177
+00:15:04,635 --> 00:15:11,249
+of three. Dosa has a score of three. And stone has a score of minus two. About how big is the
+
+178
+00:15:11,249 --> 00:15:15,090
+share of idli? A, three percent. B, about thirty three
+
+179
+00:15:15,090 --> 00:15:19,286
+percent. C, about fifty percent. Or D, one hundred percent?
+
+180
+00:15:20,036 --> 00:15:26,429
+The answer is C. Idli and dosa have the same score, so they get the same share. And stone
+
+181
+00:15:26,429 --> 00:15:30,020
+gets almost nothing. So it is about half and half.
+
+182
+00:15:31,350 --> 00:15:37,178
+Question two. A model gives ninety percent to a word. What does that tell you for sure?
+
+183
+00:15:37,928 --> 00:15:44,235
+Is it A, the statement is true with ninety percent safety? B, the word fits very well here,
+
+184
+00:15:44,235 --> 00:15:48,047
+going by the text it learned from? C, ninety percent of
+
+185
+00:15:48,047 --> 00:15:52,206
+all people agree? Or D, it checked the word on the internet?
+
+186
+00:15:52,956 --> 00:15:59,240
+The answer is B. It is a measure of fit, not a measure of truth. If you got that one, you
+
+187
+00:15:59,240 --> 00:16:03,336
+already understand something that many daily users do not.
+
+188
+00:16:04,666 --> 00:16:08,680
+Wonderful. Let us put it all together, in five short lines.
+
+189
+00:16:09,060 --> 00:16:14,572
+The context is everything that comes before the blank. Every clue moves the bars.
+
+190
+00:16:14,952 --> 00:16:18,887
+The model gives a raw score to every word in its vocabulary.
+
+191
+00:16:19,267 --> 00:16:24,089
+Softmax turns the scores into percentages, which add up to one hundred.
+
+192
+00:16:24,469 --> 00:16:28,662
+One word is picked, it joins the line, and the loop begins again.
+
+193
+00:16:29,042 --> 00:16:34,036
+And it learned this by hiding the next word, and by being less and less surprised.
+
+194
+00:16:35,366 --> 00:16:40,841
+Here is your homework, and you need a friend for it. Write the start of a sentence. For
+
+195
+00:16:40,841 --> 00:16:43,233
+example, on Sunday morning, I like to.
+
+196
+00:16:43,613 --> 00:16:49,775
+Before your friend answers, write down four possible words, and give each one a percentage.
+
+197
+00:16:49,775 --> 00:16:56,072
+Together, they must make one hundred. Then add one clue in front, like, it is raining, and do
+
+198
+00:16:56,072 --> 00:17:00,405
+it again. Which bars moved? Share your sentence in the comments.
+
+199
+00:17:01,735 --> 00:17:03,751
+Thank you for learning with me today.
+
+200
+00:17:04,131 --> 00:17:09,992
+If you could follow the sum with coffee and tea, please like the video, share it with the
+
+201
+00:17:09,992 --> 00:17:14,931
+friend who always finishes your sentences, and subscribe to Gradient Gully.
+
+202
+00:17:15,311 --> 00:17:21,093
+In the next lesson, we look at those pieces that I mentioned. Tokens. We will break words
+
+203
+00:17:21,093 --> 00:17:25,055
+into little bricks, and see how AI reads text. See you there!
