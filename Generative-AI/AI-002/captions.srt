@@ -1,0 +1,807 @@
+1
+00:00:00,450 --> 00:00:05,800
+Welcome back to Gradient Gully! This is lesson two of our generative AI series.
+
+2
+00:00:06,180 --> 00:00:12,665
+Last time, Meera the chef showed us that a language model writes by guessing the next word.
+
+3
+00:00:12,665 --> 00:00:18,223
+Today we ask, where did that idea come from? And how did it grow into ChatGPT?
+
+4
+00:00:19,923 --> 00:00:22,890
+Riya is cleaning a drawer at home, and she
+
+5
+00:00:22,890 --> 00:00:26,918
+finds her mother's old phone. The kind with real buttons.
+
+6
+00:00:27,298 --> 00:00:33,671
+For fun, she tries to type one word. Home. For the letter H, she presses the four key two
+
+7
+00:00:33,671 --> 00:00:37,252
+times. For O, she presses the six key three times.
+
+8
+00:00:37,252 --> 00:00:41,477
+In the end, she needs eight presses, for only four letters!
+
+9
+00:00:41,857 --> 00:00:45,179
+Then she picks up her own phone. She types, I am
+
+10
+00:00:45,179 --> 00:00:49,956
+coming, and the keyboard already offers the next word. Home. One tap.
+
+11
+00:00:50,336 --> 00:00:56,408
+And in the evening, she asks an AI assistant, tell Mum that my train is late. And it writes
+
+12
+00:00:56,408 --> 00:00:58,143
+the whole message for her.
+
+13
+00:00:58,523 --> 00:01:02,092
+Three phones, and one family. What happened in between?
+
+14
+00:01:03,792 --> 00:01:10,503
+Here is the secret of this lesson. From the old phone to ChatGPT, the game stayed almost the
+
+15
+00:01:10,503 --> 00:01:12,545
+same. Guess what comes next.
+
+16
+00:01:12,925 --> 00:01:16,332
+What changed is the player. It got a better memory.
+
+17
+00:01:16,712 --> 00:01:18,442
+It got a much bigger brain.
+
+18
+00:01:18,822 --> 00:01:24,298
+And at the end, it learned some manners. Let us watch that happen, one step at a time.
+
+19
+00:01:25,628 --> 00:01:31,302
+To make it easy, let us pretend that the keyboard is a child. We will call her Kiki.
+
+20
+00:01:31,682 --> 00:01:35,225
+When Kiki is a baby, she can only count. That is all.
+
+21
+00:01:35,605 --> 00:01:42,099
+Then she grows, and grows. Each time, one new idea makes her brain more powerful. And by the
+
+22
+00:01:42,099 --> 00:01:48,665
+end of this lesson, she can hold a conversation. This is of course only a picture. A computer
+
+23
+00:01:48,665 --> 00:01:52,760
+is not a child. But it will help us to remember the order.
+
+24
+00:01:54,090 --> 00:02:01,248
+Our story begins long before mobile phones, in 1948. A mathematician, Claude Shannon, asked a
+
+25
+00:02:01,248 --> 00:02:05,174
+playful question. If I know the last word, how well
+
+26
+00:02:05,174 --> 00:02:09,408
+can I guess the next one? His tool was simple counting.
+
+27
+00:02:09,788 --> 00:02:14,013
+Let us do it ourselves. Suppose Riya sent ten messages that
+
+28
+00:02:14,013 --> 00:02:18,166
+contain the word, good. We count what came right after it.
+
+29
+00:02:18,546 --> 00:02:20,587
+Five times it was, good morning.
+
+30
+00:02:20,967 --> 00:02:22,549
+Three times, good night.
+
+31
+00:02:22,929 --> 00:02:24,553
+And two times, good luck.
+
+32
+00:02:24,933 --> 00:02:31,362
+So morning came five times out of ten. That is fifty percent. Night is thirty percent, and
+
+33
+00:02:31,362 --> 00:02:37,862
+luck is twenty percent. Now she types, good. What should the keyboard offer first? Morning!
+
+34
+00:02:37,862 --> 00:02:44,291
+No grammar, and no meaning. Only counting. A program that gives a chance to each next word
+
+35
+00:02:44,291 --> 00:02:50,577
+has a name. A language model. So that is baby Kiki, and she already is a language model.
+
+36
+00:02:51,907 --> 00:02:55,977
+Now we jump to the late nineteen nineties. Phones have only
+
+37
+00:02:55,977 --> 00:02:59,770
+a few keys, and each key carries three or four letters.
+
+38
+00:03:00,150 --> 00:03:07,353
+A system called T9 had a clever trick. Press each key only once. 4, 6, 6, 3.
+
+39
+00:03:07,733 --> 00:03:14,294
+The phone looks into its built in word list. Which words fit these keys? Good fits. So does
+
+40
+00:03:14,294 --> 00:03:18,692
+home. And gone, and hood. It shows the most common one first.
+
+41
+00:03:19,072 --> 00:03:25,197
+So Riya's mother once wanted to write, I am going home. And her phone wrote, I am going good!
+
+42
+00:03:25,197 --> 00:03:30,926
+She had to press a button, to get the next word on the list. Little Kiki now knows many
+
+43
+00:03:30,926 --> 00:03:34,350
+words. But she does not look at the sentence at all.
+
+44
+00:03:35,680 --> 00:03:42,182
+So the next step is clear. Look at the words that came before. But how many of them? Here is
+
+45
+00:03:42,182 --> 00:03:45,644
+a harder sentence. I left my umbrella at home, it
+
+46
+00:03:45,644 --> 00:03:49,460
+rained all day, and now my shoes are. What comes next?
+
+47
+00:03:50,210 --> 00:03:57,080
+Suppose that Kiki remembers only one word. She sees, are. After are, people often write, you.
+
+48
+00:03:57,080 --> 00:03:59,960
+So she says, my shoes are you. Oh dear.
+
+49
+00:04:00,340 --> 00:04:06,190
+Now she remembers three words. My shoes are. She says, new. That is better. It is good
+
+50
+00:04:06,190 --> 00:04:08,434
+English. But it misses the story.
+
+51
+00:04:08,814 --> 00:04:14,811
+You said, wet. Didn't you? Because you remembered the umbrella, and the rain. The clues were
+
+52
+00:04:14,811 --> 00:04:20,156
+far away, near the start of the sentence. So a better guess needs a longer memory.
+
+53
+00:04:21,486 --> 00:04:28,171
+Let us test this in Python. As always, do not worry about every sign. Just follow the idea.
+
+54
+00:04:28,551 --> 00:04:34,831
+This is our tiny diary. Three times, the tea is hot. And two times, the night is cold.
+
+55
+00:04:35,211 --> 00:04:41,415
+This part makes a guess. It takes the last few words of your line. Memory tells it how many.
+
+56
+00:04:41,415 --> 00:04:46,337
+Then it looks for the same words in the diary, and counts what came next.
+
+57
+00:04:46,717 --> 00:04:53,114
+And now we ask the same question three times. Every night is, blank. First with a memory of
+
+58
+00:04:53,114 --> 00:04:55,293
+one word, then two, then three.
+
+59
+00:04:55,673 --> 00:05:02,431
+Look at the result. With one word, it only sees, is. In the diary, is hot came more often. So
+
+60
+00:05:02,431 --> 00:05:08,899
+it says, hot. Wrong! With two words, it sees, night is, and it says, cold. Very good. But
+
+61
+00:05:08,899 --> 00:05:12,387
+with three words, it says, no idea. Why? Because
+
+62
+00:05:12,387 --> 00:05:15,730
+our diary never had the words, every night is.
+
+63
+00:05:17,060 --> 00:05:22,023
+This is the wall that counting runs into. Let us see how big the wall is.
+
+64
+00:05:22,403 --> 00:05:25,769
+Suppose a language has only ten thousand words.
+
+65
+00:05:26,149 --> 00:05:30,475
+If you remember one word, you need ten thousand lists. That is easy.
+
+66
+00:05:30,855 --> 00:05:36,857
+With two words, there are ten thousand times ten thousand pairs. That is one hundred million.
+
+67
+00:05:37,237 --> 00:05:39,978
+With three words, it is already one trillion.
+
+68
+00:05:40,358 --> 00:05:46,970
+And with four words, ten thousand trillion. Nobody has written that much text! Most long
+
+69
+00:05:46,970 --> 00:05:53,733
+phrases have never been seen before, not even once. So counting alone will never get us to
+
+70
+00:05:53,733 --> 00:05:56,738
+ChatGPT. Kiki has to learn in a new way.
+
+71
+00:05:58,068 --> 00:06:05,143
+The new way is a neural network. In 2003, a group of researchers, led by Yoshua Bengio,
+
+72
+00:06:05,143 --> 00:06:08,965
+showed how well it can work for guessing words.
+
+73
+00:06:09,345 --> 00:06:12,305
+Think of the old way first. The counting way.
+
+74
+00:06:12,685 --> 00:06:17,614
+It has seen, the cat is sleeping. Now you give it, the kitten is, and it is lost.
+
+75
+00:06:17,994 --> 00:06:21,945
+For counting, cat and kitten are two completely different words.
+
+76
+00:06:22,325 --> 00:06:23,653
+Now the learning way.
+
+77
+00:06:24,033 --> 00:06:30,123
+Here, every word gets its own row of numbers, a bit like an address in a city. While it
+
+78
+00:06:30,123 --> 00:06:33,413
+practises, words that are used in a similar way
+
+79
+00:06:33,413 --> 00:06:37,403
+move close together. So cat and kitten become neighbours.
+
+80
+00:06:37,783 --> 00:06:43,928
+And now it can guess. The kitten is probably sleeping too. It never saw this sentence, but it
+
+81
+00:06:43,928 --> 00:06:48,620
+saw something like it. We will visit this city of words in lesson five.
+
+82
+00:06:49,950 --> 00:06:53,122
+So Kiki is a school girl now, and she knows that
+
+83
+00:06:53,122 --> 00:06:57,087
+words have relatives. But how does she read a long sentence?
+
+84
+00:06:57,837 --> 00:07:03,778
+For many years, the popular networks read like this. One word, and then the next, and then
+
+85
+00:07:03,778 --> 00:07:07,211
+the next. They carry one small memory along the way,
+
+86
+00:07:07,211 --> 00:07:10,775
+and at every new word, the memory gets mixed a little.
+
+87
+00:07:11,155 --> 00:07:17,117
+And when she arrives at the end, the first words have grown weak. The umbrella has almost
+
+88
+00:07:17,117 --> 00:07:23,346
+faded away. Newer designs could remember longer. But they still had to walk through the text,
+
+89
+00:07:23,346 --> 00:07:29,575
+step by step. And that is slow. You cannot read word ten, before you have finished word nine.
+
+90
+00:07:30,905 --> 00:07:37,608
+Then came the summer of 2017. Eight researchers, working at Google, published a paper with a
+
+91
+00:07:37,608 --> 00:07:41,251
+cheeky title. Attention is all you need. They were
+
+92
+00:07:41,251 --> 00:07:45,986
+working mainly on translation. But their idea changed everything.
+
+93
+00:07:46,366 --> 00:07:52,328
+The new design is called the transformer. It does not walk through the sentence. It looks at
+
+94
+00:07:52,328 --> 00:07:54,337
+all the words at the same time.
+
+95
+00:07:54,717 --> 00:08:00,911
+And for each guess, it asks, which of these words matter most to me now? Shoes. Rained. And
+
+96
+00:08:00,911 --> 00:08:04,246
+umbrella, even though it is far away. These words
+
+97
+00:08:04,246 --> 00:08:07,718
+get a strong connection. The others get a weak one.
+
+98
+00:08:08,098 --> 00:08:14,524
+And the answer is, wet. This way of weighing the words is called attention. Now, one honest
+
+99
+00:08:14,524 --> 00:08:21,022
+detail. When it writes, it still writes one piece at a time. But when it trains, it can work
+
+100
+00:08:21,022 --> 00:08:27,378
+on the whole text at once. So many computer chips can share the work, and training becomes
+
+101
+00:08:27,378 --> 00:08:32,039
+much faster. The letter T in ChatGPT stands for this. Transformer.
+
+102
+00:08:33,369 --> 00:08:39,876
+Now that training was faster, people asked, what happens if we simply make it bigger? Inside
+
+103
+00:08:39,876 --> 00:08:46,101
+a model, there are many small numbers that change during training. Think of them as tiny
+
+104
+00:08:46,101 --> 00:08:48,718
+dials. The proper word is parameters.
+
+105
+00:08:49,098 --> 00:08:57,191
+In 2018, a company called OpenAI built GPT-1. It had about one hundred and seventeen million
+
+106
+00:08:57,191 --> 00:09:01,238
+dials. In this picture, it is that little dot.
+
+107
+00:09:01,618 --> 00:09:08,812
+One year later came GPT-2. One and a half billion dials. That is about thirteen times more.
+
+108
+00:09:09,192 --> 00:09:16,597
+And in 2020, GPT-3. One hundred and seventy five billion dials! The circles are drawn to
+
+109
+00:09:16,597 --> 00:09:21,058
+scale. So this is really how small the first one was.
+
+110
+00:09:22,388 --> 00:09:28,860
+These numbers are so large that nobody can feel them. So let us imagine something. You turn
+
+111
+00:09:28,860 --> 00:09:32,060
+one dial every second. Day and night, with no
+
+112
+00:09:32,060 --> 00:09:35,972
+sleep. How long until you have touched every dial once?
+
+113
+00:09:36,722 --> 00:09:38,046
+Let us calculate.
+
+114
+00:09:38,426 --> 00:09:41,741
+For GPT-1, you need almost four years.
+
+115
+00:09:42,121 --> 00:09:46,990
+For GPT-2, about forty seven years. Most of a working life.
+
+116
+00:09:47,370 --> 00:09:51,537
+And for GPT-3, more than five thousand five hundred years.
+
+117
+00:09:51,537 --> 00:09:55,488
+You would have to start before the pyramids were built!
+
+118
+00:09:55,868 --> 00:10:02,466
+And here is what surprised many people. As the models grew, they became better at things that
+
+119
+00:10:02,466 --> 00:10:08,922
+nobody had trained them for one by one. Show it two or three examples of a new task, inside
+
+120
+00:10:08,922 --> 00:10:13,108
+your message, and often it could continue the pattern. Kiki
+
+121
+00:10:13,108 --> 00:10:16,655
+is very big now, and she has read a giant library.
+
+122
+00:10:17,985 --> 00:10:23,247
+But she still has a problem. She is clever, but she is not helpful. Let us see why.
+
+123
+00:10:23,627 --> 00:10:26,312
+Riya asks her, how do I boil an egg?
+
+124
+00:10:27,062 --> 00:10:33,409
+And the big model may answer like this. How do I fry an egg? How do I peel an egg? How long
+
+125
+00:10:33,409 --> 00:10:39,895
+do eggs last? That is strange, isn't it? But think about it. It learned to continue text. And
+
+126
+00:10:39,895 --> 00:10:43,731
+on the internet, one question is often followed by more
+
+127
+00:10:43,731 --> 00:10:47,776
+questions. It was not being rude. It was playing its game.
+
+128
+00:10:48,156 --> 00:10:49,942
+What Riya wants is a helper.
+
+129
+00:10:50,322 --> 00:10:56,563
+Boil some water. Lower the egg in gently. Wait ten minutes, and then cool it. So the last
+
+130
+00:10:56,563 --> 00:11:01,260
+step in our story is not about a bigger brain. It is about manners.
+
+131
+00:11:02,590 --> 00:11:07,504
+How do you teach manners to a machine? With people. It works in three steps.
+
+132
+00:11:07,884 --> 00:11:14,476
+First, human trainers write good example conversations. They play both sides, the person and
+
+133
+00:11:14,476 --> 00:11:18,417
+the assistant. And the model learns to copy that style.
+
+134
+00:11:18,797 --> 00:11:25,002
+Next, the model writes several answers to the same question, and the trainers rank them. This
+
+135
+00:11:25,002 --> 00:11:27,070
+one is best, this one is worst.
+
+136
+00:11:27,450 --> 00:11:30,639
+And then the model practises, again and again, to
+
+137
+00:11:30,639 --> 00:11:33,829
+give the kind of answers that people rank higher.
+
+138
+00:11:34,209 --> 00:11:41,524
+This is called reinforcement learning from human feedback. The short form is, RLHF. And it
+
+139
+00:11:41,524 --> 00:11:48,759
+made a big difference. In early 2022, OpenAI reported that people preferred a small model
+
+140
+00:11:48,759 --> 00:11:55,749
+with this training, over the giant GPT-3 without it. And the small one had more than a
+
+141
+00:11:55,749 --> 00:12:00,057
+hundred times fewer dials! So size is not everything.
+
+142
+00:12:01,387 --> 00:12:09,257
+And so we arrive at the thirtieth of November, 2022. OpenAI put such a trained model into a
+
+143
+00:12:09,257 --> 00:12:12,716
+simple chat page, and called it ChatGPT.
+
+144
+00:12:13,096 --> 00:12:19,459
+Its chief said that it had one million users after only five days. Now, was it a completely
+
+145
+00:12:19,459 --> 00:12:25,892
+new invention? Not really. The counting, the networks, attention, the size, and the manners,
+
+146
+00:12:25,892 --> 00:12:32,116
+they were all there before. What was new for most people was the door. A simple chat box,
+
+147
+00:12:32,116 --> 00:12:35,122
+where anybody could walk in, and just talk.
+
+148
+00:12:36,452 --> 00:12:39,993
+And Kiki did not stop growing there. What came after?
+
+149
+00:12:40,743 --> 00:12:45,678
+The models got eyes and ears. You can show them a photo, or speak to them.
+
+150
+00:12:46,058 --> 00:12:50,502
+They got longer memories. Many can now read a whole book in one go.
+
+151
+00:12:50,882 --> 00:12:53,938
+They got better at step by step problems. Many
+
+152
+00:12:53,938 --> 00:12:57,857
+now work through a hard question first, before they answer.
+
+153
+00:12:58,237 --> 00:13:04,951
+And they got hands. They can search the web, run code, and use other tools. When a model uses
+
+154
+00:13:04,951 --> 00:13:11,447
+tools to reach a goal, we call it an agent. And that is where this series is going. Today,
+
+155
+00:13:11,447 --> 00:13:16,284
+there are many such families. Claude, Gemini, GPT, Llama, and more.
+
+156
+00:13:17,614 --> 00:13:20,687
+Now let us look at the whole story, in one picture.
+
+157
+00:13:21,067 --> 00:13:25,407
+In 1948, counting. Which word usually comes next?
+
+158
+00:13:26,157 --> 00:13:29,686
+In the late nineties, a word list, on the phone keypad.
+
+159
+00:13:30,066 --> 00:13:34,429
+In 2003, networks that learn which words are alike.
+
+160
+00:13:34,809 --> 00:13:39,017
+In 2017, attention. Look at every word at once.
+
+161
+00:13:39,397 --> 00:13:44,892
+In 2020, giant size. One hundred and seventy five billion dials.
+
+162
+00:13:45,272 --> 00:13:52,085
+And in 2022, good manners. Of course, many other people and ideas helped along the way. This
+
+163
+00:13:52,085 --> 00:13:58,527
+is only the short version. But if you remember these six steps, you know the main road.
+
+164
+00:13:59,857 --> 00:14:06,086
+Before the quiz, let us clear up a common mistake. Some people say, ChatGPT is only
+
+165
+00:14:06,086 --> 00:14:12,239
+autocomplete. And others say, it thinks exactly like a human. Which side is right?
+
+166
+00:14:12,989 --> 00:14:16,072
+Those who say, only autocomplete, have a point.
+
+167
+00:14:16,452 --> 00:14:20,114
+It does write by choosing the next piece, again and again.
+
+168
+00:14:20,494 --> 00:14:23,465
+And that is why it can still be wrong, and sound sure.
+
+169
+00:14:23,845 --> 00:14:25,996
+But the word, only, hides a lot.
+
+170
+00:14:26,376 --> 00:14:31,367
+To guess well across a whole page, it had to pick up grammar, facts, and style.
+
+171
+00:14:31,747 --> 00:14:38,230
+And it was trained by people to be helpful. So use it like a well read helper, and check the
+
+172
+00:14:38,230 --> 00:14:43,444
+important things. How much it truly understands is still an open question.
+
+173
+00:14:44,774 --> 00:14:48,762
+Time for a quick quiz. Pause the video if you need more time.
+
+174
+00:14:49,142 --> 00:14:55,860
+Question one. What was the big new idea of the transformer, in 2017? A, it counts pairs of
+
+175
+00:14:55,860 --> 00:15:02,504
+words. B, it looks at all the words together, and weighs which ones matter. C, it keeps a
+
+176
+00:15:02,504 --> 00:15:07,356
+longer word list. Or D, it reads more slowly, and more carefully?
+
+177
+00:15:08,106 --> 00:15:14,637
+The answer is B. That weighing is called attention. Counting pairs is the old way, and a word
+
+178
+00:15:14,637 --> 00:15:17,024
+list is what the keypad phone had.
+
+179
+00:15:18,354 --> 00:15:24,293
+Question two. A very large model has read a giant part of the internet. You ask it a
+
+180
+00:15:24,293 --> 00:15:29,100
+question, and it replies with three more questions. What is missing?
+
+181
+00:15:29,850 --> 00:15:36,699
+Is it A, more dials? B, a faster phone? C, training with human feedback, so that it learns to
+
+182
+00:15:36,699 --> 00:15:38,982
+help? Or D, a bigger word list?
+
+183
+00:15:39,732 --> 00:15:46,089
+The answer is C. It has the brain, but not the manners. And remember, a small model with this
+
+184
+00:15:46,089 --> 00:15:49,576
+training was preferred over a giant one without it.
+
+185
+00:15:50,906 --> 00:15:54,731
+Well done! Let us put it all together, in five short lines.
+
+186
+00:15:55,111 --> 00:15:58,518
+A language model gives a chance to each possible
+
+187
+00:15:58,518 --> 00:16:01,711
+next word. The first ones did it by counting.
+
+188
+00:16:02,091 --> 00:16:05,615
+A longer memory gives a better guess. But counting
+
+189
+00:16:05,615 --> 00:16:09,069
+cannot go far, because most long phrases are new.
+
+190
+00:16:09,449 --> 00:16:15,085
+Networks learn which words are alike. And attention lets them look at every word at once.
+
+191
+00:16:15,465 --> 00:16:21,110
+Size gave the models a wide knowledge. Now you know what the word parameters means.
+
+192
+00:16:21,490 --> 00:16:25,602
+And human feedback turned a clever guesser into a helpful assistant.
+
+193
+00:16:26,932 --> 00:16:33,059
+Here is your homework, and it will make you laugh. Take your phone, and open a message to
+
+194
+00:16:33,059 --> 00:16:37,741
+yourself. Type, I am, and then tap the middle suggestion, ten times.
+
+195
+00:16:38,121 --> 00:16:44,594
+Read the result aloud. Then ask any AI assistant to finish a sentence that starts with, I am.
+
+196
+00:16:44,594 --> 00:16:47,726
+Compare the two. Where did your keyboard lose
+
+197
+00:16:47,726 --> 00:16:51,346
+the story? Share your funniest line in the comments.
+
+198
+00:16:52,676 --> 00:16:54,694
+Thank you for learning with me today.
+
+199
+00:16:55,074 --> 00:17:01,154
+If you enjoyed this story, please like the video, share it with a friend who remembers the
+
+200
+00:17:01,154 --> 00:17:04,599
+old button phones, and subscribe to Gradient Gully.
+
+201
+00:17:04,979 --> 00:17:11,014
+In the next lesson, we go inside the guess itself. We will finish a friend's sentence, and
+
+202
+00:17:11,014 --> 00:17:15,037
+watch how a model scores every possible word. See you there!
