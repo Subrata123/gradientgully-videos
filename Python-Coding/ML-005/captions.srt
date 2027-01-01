@@ -1,0 +1,787 @@
+1
+00:00:00,450 --> 00:00:03,844
+Welcome back to Gradient Gully! Today we start a
+
+2
+00:00:03,844 --> 00:00:07,238
+new series, Python coding. And this is part one.
+
+3
+00:00:07,618 --> 00:00:13,885
+Last time, we set up the kitchen. Python, notebooks, and Colab. Today we light the stove. In
+
+4
+00:00:13,885 --> 00:00:20,017
+the next minutes, you will write your first real program, even if you have never written a
+
+5
+00:00:20,017 --> 00:00:21,788
+line of code in your life.
+
+6
+00:00:23,118 --> 00:00:28,277
+This is Meera. She runs the Sunrise Tea Shop, at the corner of a busy street.
+
+7
+00:00:28,657 --> 00:00:34,877
+Every morning, she takes her chalk, and writes the board at the door. Good morning. Hot tea
+
+8
+00:00:34,877 --> 00:00:36,859
+is ready. Tea, twelve rupees.
+
+9
+00:00:37,239 --> 00:00:40,406
+And then, one day, it rains. In one minute, the
+
+10
+00:00:40,406 --> 00:00:44,585
+whole board is washed away. She has to write everything again.
+
+11
+00:00:44,965 --> 00:00:50,947
+So Meera has an idea. What if a screen hangs there, and a small program writes the board for
+
+12
+00:00:50,947 --> 00:00:55,044
+her, every single morning? That is what we will build together.
+
+13
+00:00:56,374 --> 00:01:01,813
+First, what is a program? It is a list of instructions, written down for a computer.
+
+14
+00:01:02,193 --> 00:01:06,535
+You write the instructions, one on each line. Just like a recipe.
+
+15
+00:01:06,915 --> 00:01:10,035
+Python reads them, from top to bottom. It does
+
+16
+00:01:10,035 --> 00:01:13,833
+exactly what is written. Nothing more, and nothing less.
+
+17
+00:01:14,213 --> 00:01:16,245
+And you see the result on the screen.
+
+18
+00:01:16,625 --> 00:01:23,102
+Python is a language for writing such lists. It is a very popular first language, because
+
+19
+00:01:23,102 --> 00:01:25,722
+many lines read almost like English.
+
+20
+00:01:27,052 --> 00:01:30,543
+So let us write the first instruction. On the left is
+
+21
+00:01:30,543 --> 00:01:33,704
+our code. On the right is the board at the shop.
+
+22
+00:01:34,084 --> 00:01:39,667
+We type the word print. Then a round bracket, a quote, our text, a quote, and a bracket.
+
+23
+00:01:40,047 --> 00:01:44,518
+Now we run it. And look. The words travel to the board. Good morning!
+
+24
+00:01:44,898 --> 00:01:51,295
+Congratulations. This one line is already a complete Python program. Print does not mean
+
+25
+00:01:51,295 --> 00:01:55,147
+paper here. It simply means, show this on the screen.
+
+26
+00:01:56,477 --> 00:02:02,780
+Let us look at that line with a magnifying glass. It is short, but every sign has a job.
+
+27
+00:02:03,160 --> 00:02:04,876
+Here it is, in big letters.
+
+28
+00:02:05,256 --> 00:02:11,360
+First comes the command, print. It is called a function. A function is a helper who can do
+
+29
+00:02:11,360 --> 00:02:14,479
+one job. This helper knows how to show things.
+
+30
+00:02:14,859 --> 00:02:20,125
+Then the round brackets. They are like two open hands. Whatever you want to give to the
+
+31
+00:02:20,125 --> 00:02:21,880
+helper, you put between them.
+
+32
+00:02:22,260 --> 00:02:27,735
+Next, the quotes. They mark the place where the text begins, and the place where it ends.
+
+33
+00:02:28,115 --> 00:02:34,232
+And between the quotes is the text. In Python, a piece of text is called a string. Think of
+
+34
+00:02:34,232 --> 00:02:37,525
+letters on a string, like beads. Python copies it
+
+35
+00:02:37,525 --> 00:02:41,021
+letter by letter, and does not try to understand it.
+
+36
+00:02:41,401 --> 00:02:44,863
+So the whole line says. Hey, print, please show this
+
+37
+00:02:44,863 --> 00:02:48,791
+string. Four parts, and you will use them in every program.
+
+38
+00:02:50,121 --> 00:02:55,180
+One line is nice, but Meera's board has more to say. So we add lines.
+
+39
+00:02:55,560 --> 00:03:01,038
+Under the first line, we type a second one, hot tea is ready. And a third one, welcome.
+
+40
+00:03:01,418 --> 00:03:07,895
+We run it. Watch the coloured bar on the left. Python starts at line one, and shows it. Then
+
+41
+00:03:07,895 --> 00:03:12,753
+line two. Then line three. Each print begins a new line on the board.
+
+42
+00:03:13,133 --> 00:03:17,019
+Python never jumps around by itself. It walks down the
+
+43
+00:03:17,019 --> 00:03:21,336
+page, one line after the other, until there is nothing left.
+
+44
+00:03:21,716 --> 00:03:28,375
+That is why the order matters. Let us move the welcome to the top. We did not change a single
+
+45
+00:03:28,375 --> 00:03:30,738
+word. We only changed the places.
+
+46
+00:03:31,118 --> 00:03:37,651
+We run it, and the board has changed as well. Welcome comes first. It is like a recipe. First
+
+47
+00:03:37,651 --> 00:03:43,342
+boil the water, then add the tea leaves. In another order, you get another drink!
+
+48
+00:03:44,672 --> 00:03:48,262
+Let us make it look nicer, with a border, and a little space.
+
+49
+00:03:48,642 --> 00:03:55,193
+Meera wants a line of equal signs. She could type twenty of them. But Python can repeat a
+
+50
+00:03:55,193 --> 00:04:01,375
+string for us. One equal sign, a star, and the number twenty. The star means, times.
+
+51
+00:04:01,755 --> 00:04:04,352
+Then the name of the shop. Then the border
+
+52
+00:04:04,352 --> 00:04:07,937
+again. And then, print, with nothing between the brackets.
+
+53
+00:04:08,317 --> 00:04:14,635
+Run it. The sign appears twenty times. And the empty print gives an empty line, like one
+
+54
+00:04:14,635 --> 00:04:16,717
+breath between two sentences.
+
+55
+00:04:18,047 --> 00:04:21,713
+Now comes the most important idea of this lesson. What
+
+56
+00:04:21,713 --> 00:04:25,040
+is text, and what is a number? The quotes decide.
+
+57
+00:04:25,420 --> 00:04:28,415
+Here we write two plus three, inside quotes.
+
+58
+00:04:28,795 --> 00:04:35,283
+For Python, this is a closed envelope. It does not look inside. It carries the envelope to
+
+59
+00:04:35,283 --> 00:04:40,258
+the board, and there it says, two plus three. Exactly as we typed it.
+
+60
+00:04:40,638 --> 00:04:44,284
+And here we write two plus three again, but without quotes.
+
+61
+00:04:44,664 --> 00:04:50,787
+Now Python sees a sum. It works it out first, and then it shows the answer. Five. So
+
+62
+00:04:50,787 --> 00:04:55,743
+remember. With quotes, Python copies. Without quotes, Python thinks.
+
+63
+00:04:57,073 --> 00:05:00,327
+Meera can use this for her price list. One print
+
+64
+00:05:00,327 --> 00:05:03,919
+can take several things. We put a comma between them.
+
+65
+00:05:04,299 --> 00:05:09,337
+Here are three things. The text, tea. The number, twelve. And the text, rupees.
+
+66
+00:05:09,717 --> 00:05:13,091
+We do the same for the samosa. Fifteen rupees.
+
+67
+00:05:13,471 --> 00:05:20,147
+We run it. Python puts the pieces side by side, and adds one space between them. So we do not
+
+68
+00:05:20,147 --> 00:05:22,588
+have to type the spaces ourselves.
+
+69
+00:05:23,918 --> 00:05:26,581
+Now a small test for you. Here are three
+
+70
+00:05:26,581 --> 00:05:30,109
+lines. Guess what each one shows, before we run them.
+
+71
+00:05:30,489 --> 00:05:37,060
+Line one. Twelve plus fifteen, without quotes. Line two. The same, but each number sits in
+
+72
+00:05:37,060 --> 00:05:43,777
+its own quotes. And line three. The text, tea, star, three. Pause now, if you need a moment.
+
+73
+00:05:44,157 --> 00:05:50,650
+Ready? Line one is a sum, so it shows twenty seven. Line two looks strange. Twelve hundred
+
+74
+00:05:50,650 --> 00:05:57,288
+and fifteen? No! These are two pieces of text, and for text, plus means, glue them together.
+
+75
+00:05:57,288 --> 00:06:01,906
+One two, one five. And line three repeats the text, three times.
+
+76
+00:06:02,286 --> 00:06:08,769
+So the same plus sign does two different jobs. It adds numbers, and it glues text. If a price
+
+77
+00:06:08,769 --> 00:06:11,627
+ever looks far too big, check for quotes.
+
+78
+00:06:12,957 --> 00:06:16,209
+And now a sum for real life. Many customers
+
+79
+00:06:16,209 --> 00:06:19,991
+take two teas and one samosa. What does that cost?
+
+80
+00:06:20,741 --> 00:06:23,889
+We write the words in quotes, then a comma, and
+
+81
+00:06:23,889 --> 00:06:28,041
+then the sum, without quotes. Two, star, twelve, plus fifteen.
+
+82
+00:06:28,421 --> 00:06:34,883
+Let us check it by hand. Two times twelve is twenty four. Plus fifteen is thirty nine. Python
+
+83
+00:06:34,883 --> 00:06:40,164
+also does the times first, and then the plus, just as you learned in school.
+
+84
+00:06:40,544 --> 00:06:47,109
+Thirty nine rupees. And if tea costs fourteen tomorrow, Meera changes one number, and Python
+
+85
+00:06:47,109 --> 00:06:51,890
+does the rest. Two times fourteen, plus fifteen, makes forty three.
+
+86
+00:06:53,220 --> 00:06:58,172
+Not every line in a program is for Python. Some lines are only for us.
+
+87
+00:06:58,552 --> 00:07:04,205
+They start with a hash sign, and we call them comments. A comment is a note for people.
+
+88
+00:07:04,205 --> 00:07:05,959
+Python skips it completely.
+
+89
+00:07:06,339 --> 00:07:11,996
+Meera writes down why she did something. New tea price, since January. In three months, she
+
+90
+00:07:11,996 --> 00:07:15,167
+will have forgotten it, and the note will tell her.
+
+91
+00:07:15,547 --> 00:07:22,121
+You can also put a hash in front of a real line. Then that line sleeps, and nothing is lost.
+
+92
+00:07:22,121 --> 00:07:25,908
+Today there are no samosas, so this line stays quiet.
+
+93
+00:07:26,288 --> 00:07:29,338
+We run it. And only the tea is on the board.
+
+94
+00:07:29,338 --> 00:07:33,705
+Good comments explain the why. The what is already in the code.
+
+95
+00:07:35,035 --> 00:07:40,763
+So where do you type all this? You have two good places. You know both from the last lesson.
+
+96
+00:07:41,143 --> 00:07:44,863
+The first is a notebook, in Colab, or in VS Code.
+
+97
+00:07:45,243 --> 00:07:50,433
+You type into a cell, and press shift and enter. The result appears right below it.
+
+98
+00:07:50,813 --> 00:07:54,088
+It is perfect for learning, and for trying things out.
+
+99
+00:07:54,468 --> 00:08:00,975
+The second is a file. Its name ends with .py, for example, board.py.
+
+100
+00:08:01,355 --> 00:08:07,076
+You write the program once, save it, and run the whole file, from the first line to the last.
+
+101
+00:08:07,456 --> 00:08:12,301
+That is what Meera needs. A file can run every morning, without a notebook.
+
+102
+00:08:13,631 --> 00:08:16,518
+To run a file, you need four small steps.
+
+103
+00:08:16,898 --> 00:08:20,176
+Make a new file in your editor, and write your lines.
+
+104
+00:08:20,556 --> 00:08:24,424
+Save it, as board.py. Do not forget to save! It
+
+105
+00:08:24,424 --> 00:08:28,869
+is the most common reason why nothing seems to change.
+
+106
+00:08:29,249 --> 00:08:31,846
+Open the terminal, in the same folder.
+
+107
+00:08:32,226 --> 00:08:36,503
+On Windows, type, py board.py. On a Mac or on
+
+108
+00:08:36,503 --> 00:08:42,869
+Linux, type, python3 board.py. Press enter, and your board appears.
+
+109
+00:08:44,199 --> 00:08:50,397
+Now something that every programmer sees, every day. Red text. An error. Please do not be
+
+110
+00:08:50,397 --> 00:08:56,456
+afraid of it. It does not mean that you are bad at this. It is a message from a helpful
+
+111
+00:08:56,456 --> 00:08:58,962
+friend, who tells you where to look.
+
+112
+00:08:59,342 --> 00:09:02,943
+So let us break our program on purpose. Here are three
+
+113
+00:09:02,943 --> 00:09:06,544
+lines, but one tiny thing is missing. Can you find it?
+
+114
+00:09:07,294 --> 00:09:12,682
+Look closely at line two. There is a quote at the start of the text, but none at the end.
+
+115
+00:09:13,062 --> 00:09:19,693
+We run it. The board stays empty, and a red message appears. Nothing ran, not even line one.
+
+116
+00:09:19,693 --> 00:09:24,594
+Most beginners close their eyes now. We read it, from the bottom up.
+
+117
+00:09:24,974 --> 00:09:29,415
+The last line says what is wrong. Unterminated string literal.
+
+118
+00:09:29,415 --> 00:09:33,211
+In simple words, a text was opened, but never closed.
+
+119
+00:09:33,591 --> 00:09:39,542
+And the first line says where. Line two. The little arrow points to the quote that opened it.
+
+120
+00:09:39,922 --> 00:09:43,279
+So we add the missing quote at the end, and run it
+
+121
+00:09:43,279 --> 00:09:47,509
+again. Now the board is full. Found, and fixed, in ten seconds.
+
+122
+00:09:48,839 --> 00:09:52,562
+There is a second kind of error, and it behaves in another way.
+
+123
+00:09:52,942 --> 00:09:57,053
+This time, somebody wrote Print with a capital P, in line three.
+
+124
+00:09:57,433 --> 00:10:01,974
+We run it. And now, two lines do appear on the board. Then it stops.
+
+125
+00:10:02,354 --> 00:10:08,929
+The last line says, name Print is not defined. Did you mean print, with a small p? Python
+
+126
+00:10:08,929 --> 00:10:15,135
+even gives us the answer! For Python, a big P and a small p are two different names.
+
+127
+00:10:15,515 --> 00:10:21,969
+So why did two lines work? Before it starts, Python checks the grammar of the whole file. A
+
+128
+00:10:21,969 --> 00:10:28,282
+missing quote is bad grammar, so nothing runs at all. But a wrong name is only discovered
+
+129
+00:10:28,282 --> 00:10:30,622
+when Python arrives at that line.
+
+130
+00:10:31,952 --> 00:10:36,664
+Here are the four mistakes that almost everybody makes in the first week.
+
+131
+00:10:37,044 --> 00:10:41,420
+A quote is missing. Python says, unterminated string literal.
+
+132
+00:10:41,800 --> 00:10:46,177
+A bracket is missing. Python says, the bracket was never closed.
+
+133
+00:10:46,557 --> 00:10:50,329
+A capital P in print. The name is not defined.
+
+134
+00:10:50,709 --> 00:10:57,353
+And no quotes around a word. Then Python thinks that welcome is the name of something, and it
+
+135
+00:10:57,353 --> 00:11:00,925
+cannot find it. So again, the name is not defined.
+
+136
+00:11:01,305 --> 00:11:06,703
+So take a photo of this table, or pause here. It will save you an hour one day.
+
+137
+00:11:08,033 --> 00:11:11,148
+And one sneaky mistake, which you can hardly see.
+
+138
+00:11:11,528 --> 00:11:14,729
+In code, the quotes are straight, like two little sticks.
+
+139
+00:11:15,109 --> 00:11:21,055
+But chat apps and word processors like to make them curly, because it looks pretty. If you
+
+140
+00:11:21,055 --> 00:11:27,133
+copy code from there, Python says, invalid character. The cure is simple. Delete the quotes,
+
+141
+00:11:27,133 --> 00:11:31,097
+and type them again, in your code editor. By the way, single
+
+142
+00:11:31,097 --> 00:11:34,797
+quotes work as well, as long as both sides are the same.
+
+143
+00:11:36,127 --> 00:11:42,158
+Now a harder step. Meera wants the day on the board, and she does not want to change it every
+
+144
+00:11:42,158 --> 00:11:45,919
+morning. But Python can look at the clock of the computer.
+
+145
+00:11:46,299 --> 00:11:52,338
+Python has many tools in its cupboard, but it does not put them all on the table. With from,
+
+146
+00:11:52,338 --> 00:11:55,095
+and import, we take one tool out. From the
+
+147
+00:11:55,095 --> 00:11:58,706
+cupboard called datetime, we take the tool called date.
+
+148
+00:11:59,086 --> 00:12:02,694
+Then, date, dot, today. This asks, which day is it?
+
+149
+00:12:02,694 --> 00:12:06,584
+The dot means, use something that belongs to this tool.
+
+150
+00:12:06,964 --> 00:12:13,809
+The answer is correct, but it looks like a form at the post office. So we ask for a nicer
+
+151
+00:12:13,809 --> 00:12:18,115
+shape. This long word, strftime, turns a date into text.
+
+152
+00:12:18,495 --> 00:12:22,304
+Percent capital A is the name of the day. Percent d is
+
+153
+00:12:22,304 --> 00:12:26,323
+the day of the month. And percent capital B is the month.
+
+154
+00:12:26,703 --> 00:12:32,486
+When I ran it for this lesson, it was Saturday, the second of January. You do not have to
+
+155
+00:12:32,486 --> 00:12:35,865
+learn these codes by heart. Everybody looks them up.
+
+156
+00:12:37,195 --> 00:12:39,205
+And here is the beautiful part.
+
+157
+00:12:39,585 --> 00:12:43,342
+This is the line on the left, and today's board on the right.
+
+158
+00:12:43,722 --> 00:12:49,940
+The night passes, a new day comes, and the program runs again. Sunday. Monday. Tuesday.
+
+159
+00:12:49,940 --> 00:12:54,300
+Nobody touches the code, and still the board is always right.
+
+160
+00:12:54,680 --> 00:12:57,487
+This is the real power of a program. You do
+
+161
+00:12:57,487 --> 00:13:01,404
+the thinking once, and the computer does the work every day.
+
+162
+00:13:02,734 --> 00:13:06,846
+Let us put everything together. This is Meera's whole program.
+
+163
+00:13:07,226 --> 00:13:11,020
+At the top, we take out the date tool. And we leave a comment.
+
+164
+00:13:11,400 --> 00:13:14,307
+Then the border, the name of the shop, and the
+
+165
+00:13:14,307 --> 00:13:17,657
+border again. Here the star saves us a lot of typing.
+
+166
+00:13:18,037 --> 00:13:20,339
+A greeting, the day, and an empty line.
+
+167
+00:13:20,719 --> 00:13:24,035
+And the prices, with one sum that Python works out.
+
+168
+00:13:24,415 --> 00:13:30,224
+We run it. And there is the board! Eleven short lines, and you know every one of them. Twenty
+
+169
+00:13:30,224 --> 00:13:33,909
+minutes ago, this would have looked like a secret language.
+
+170
+00:13:35,239 --> 00:13:38,748
+Time for a quiz. Pause the video, if you want to think.
+
+171
+00:13:39,128 --> 00:13:45,471
+Question one. What does this line show on the screen? Print, and then, in quotes, ten plus
+
+172
+00:13:45,471 --> 00:13:50,404
+five. A, fifteen. B, ten plus five. C, an error. Or D, nothing at all?
+
+173
+00:13:51,154 --> 00:13:57,178
+The answer is B. There are quotes around it, so it is text. Python copies it, and does not
+
+174
+00:13:57,178 --> 00:14:00,591
+calculate. Without the quotes, it would be fifteen.
+
+175
+00:14:01,921 --> 00:14:06,003
+Question two. A program has three lines. Line three has
+
+176
+00:14:06,003 --> 00:14:09,566
+a capital P in print. What appears on the board?
+
+177
+00:14:10,316 --> 00:14:13,701
+A, nothing. B, all three lines. C, the first two
+
+178
+00:14:13,701 --> 00:14:17,369
+lines, and then an error. Or D, only the third line?
+
+179
+00:14:18,119 --> 00:14:24,533
+The answer is C. The grammar is fine, so Python starts, and shows two lines. Then it meets a
+
+180
+00:14:24,533 --> 00:14:30,389
+name that it does not know, and stops. With a missing quote, it would be A, nothing.
+
+181
+00:14:31,719 --> 00:14:35,563
+Well done! Let us read today's lesson from Meera's new board.
+
+182
+00:14:35,943 --> 00:14:40,966
+A program is a list of instructions. Python reads it from top to bottom.
+
+183
+00:14:41,346 --> 00:14:43,306
+Print shows something on the screen.
+
+184
+00:14:43,686 --> 00:14:47,918
+Text goes in quotes, and it is called a string. Python copies it.
+
+185
+00:14:48,298 --> 00:14:52,300
+Numbers go without quotes, and Python can calculate with them.
+
+186
+00:14:52,680 --> 00:14:54,958
+A hash sign starts a note for people.
+
+187
+00:14:55,338 --> 00:14:58,218
+And when you see red, read the last line first.
+
+188
+00:14:59,548 --> 00:15:05,701
+Here is your homework. Write a board for your own door, with at least five lines. A border, a
+
+189
+00:15:05,701 --> 00:15:10,861
+greeting, the day of the week, one sum that Python works out, and one comment.
+
+190
+00:15:11,241 --> 00:15:17,040
+And then, break it on purpose. Remove one quote, run it, and read the last line of the red
+
+191
+00:15:17,040 --> 00:15:22,967
+message. When you have seen an error that you made yourself, it is not scary any more. Share
+
+192
+00:15:22,967 --> 00:15:26,253
+your board in the comments. I would love to see it.
+
+193
+00:15:27,583 --> 00:15:32,863
+You wrote your first program today. That is a real step, and you can be proud of it.
+
+194
+00:15:33,243 --> 00:15:39,075
+If this lesson helped you, please like the video, share it with a friend who wants to learn
+
+195
+00:15:39,075 --> 00:15:41,639
+coding, and subscribe to Gradient Gully.
+
+196
+00:15:42,019 --> 00:15:48,135
+In the next lesson, Python learns to remember things. We look at variables and data types,
+
+197
+00:15:48,135 --> 00:15:51,330
+with labelled jars in a kitchen. See you there!
