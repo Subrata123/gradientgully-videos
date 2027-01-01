@@ -1,0 +1,799 @@
+1
+00:00:00,450 --> 00:00:06,151
+Welcome back to Gradient Gully! This is lesson five of our generative AI series.
+
+2
+00:00:06,531 --> 00:00:13,348
+Last time, we snapped text into tokens, and every token got a number. But those were only box
+
+3
+00:00:13,348 --> 00:00:19,724
+numbers. Today, the numbers begin to carry meaning. And this one idea is behind search,
+
+4
+00:00:19,724 --> 00:00:22,875
+recommendations, and every chatbot you use.
+
+5
+00:00:24,205 --> 00:00:30,717
+This is Maya. She is a town planner, and she has a strange job. She must build a town for
+
+6
+00:00:30,717 --> 00:00:32,985
+words. Every word needs a home.
+
+7
+00:00:33,365 --> 00:00:36,349
+Here they come. Tea. Bicycle. Puppy. Coffee.
+
+8
+00:00:36,729 --> 00:00:43,124
+Each word brings its token number from the last lesson. These are real ones. Tea is seventeen
+
+9
+00:00:43,124 --> 00:00:49,175
+thousand, nine hundred and sixty six. Coffee is twelve thousand, five hundred and twenty
+
+10
+00:00:49,175 --> 00:00:55,158
+five. But do these numbers tell Maya that tea and coffee are similar? No! They are like
+
+11
+00:00:55,158 --> 00:00:56,946
+ticket numbers in a queue.
+
+12
+00:00:57,326 --> 00:01:00,958
+So Maya needs something better. Who should live next to whom?
+
+13
+00:01:02,658 --> 00:01:08,023
+So she makes one simple rule. Words with a similar meaning must live close together.
+
+14
+00:01:08,403 --> 00:01:14,932
+On the first day, it is a mess. The tiger lives beside the tea, and nobody can find anything.
+
+15
+00:01:15,312 --> 00:01:20,089
+Then the words begin to move. Look at tea and coffee. They find each other.
+
+16
+00:01:20,469 --> 00:01:26,892
+And now everybody moves. The drinks in one corner. The animals in another. Things that roll,
+
+17
+00:01:26,892 --> 00:01:33,175
+here. Doctor, nurse, and hospital, over there. Nobody wrote the names of these areas. They
+
+18
+00:01:33,175 --> 00:01:36,805
+simply appear, because similar words drift together.
+
+19
+00:01:37,185 --> 00:01:40,624
+And when a new word arrives, like cocoa, its place
+
+20
+00:01:40,624 --> 00:01:44,269
+is easy to find. Next to the other drinks, of course.
+
+21
+00:01:45,599 --> 00:01:51,273
+Now, how do you write down a place on a map? With numbers! So many steps to the right, so
+
+22
+00:01:51,273 --> 00:01:53,440
+many steps up. That is an address.
+
+23
+00:01:53,820 --> 00:02:00,275
+And that is all an embedding is. A list of numbers that says where a word lives on the map of
+
+24
+00:02:00,275 --> 00:02:06,592
+meaning. Such a list of numbers is also called a vector. So remember. The token number says
+
+25
+00:02:06,592 --> 00:02:10,271
+which word it is. The embedding says what it is like.
+
+26
+00:02:11,601 --> 00:02:14,603
+Let us build a tiny map with our own hands.
+
+27
+00:02:14,603 --> 00:02:18,441
+We take food and drinks, and we ask only two questions.
+
+28
+00:02:18,821 --> 00:02:25,062
+How hot is it, from zero to ten? That goes to the right. And how sweet is it? That goes up.
+
+29
+00:02:25,442 --> 00:02:32,123
+Tea is very hot, and a little sweet. So nine, three. Coffee, nine, two. Lemonade is cold and
+
+30
+00:02:32,123 --> 00:02:38,732
+sweet, two, six. And ice cream, one, nine. These are my own numbers. You may choose others.
+
+31
+00:02:39,112 --> 00:02:44,287
+Now we can measure. From tea to coffee, it is just one step. Very close.
+
+32
+00:02:44,667 --> 00:02:50,940
+And from tea to ice cream? Eight steps across, and six steps up. The straight way between
+
+33
+00:02:50,940 --> 00:02:57,425
+them comes from an old school rule. Eight times eight is sixty four. Six times six is thirty
+
+34
+00:02:57,425 --> 00:03:03,769
+six. Together, one hundred. And the square root of one hundred is ten. So ice cream is ten
+
+35
+00:03:03,769 --> 00:03:09,620
+times farther from tea than coffee is. We have just measured meaning, with a ruler!
+
+36
+00:03:10,950 --> 00:03:17,034
+But two questions are not enough. Soup is hot, and not sweet. So it would live right beside
+
+37
+00:03:17,034 --> 00:03:23,119
+black coffee. And where would a bicycle go? We need more questions, and every question adds
+
+38
+00:03:23,119 --> 00:03:25,192
+one more number to the address.
+
+39
+00:03:25,572 --> 00:03:28,222
+Our little map has two numbers for each word.
+
+40
+00:03:28,602 --> 00:03:31,753
+The word addresses that we test today have three hundred.
+
+41
+00:03:32,133 --> 00:03:35,847
+A well known embedding model from OpenAI, the small
+
+42
+00:03:35,847 --> 00:03:39,560
+one, has one thousand, five hundred and thirty six.
+
+43
+00:03:39,940 --> 00:03:46,268
+And its bigger sister has three thousand and seventy two. Nobody can draw a map with so many
+
+44
+00:03:46,268 --> 00:03:50,050
+directions. But the computer does not care. It measures
+
+45
+00:03:50,050 --> 00:03:53,696
+the distance in the same way, only with more numbers.
+
+46
+00:03:55,026 --> 00:04:01,107
+So what happens inside a language model? It keeps one big table, called the embedding table.
+
+47
+00:04:01,487 --> 00:04:07,558
+There is one row for every token in its list. And in each row, there is the address. These
+
+48
+00:04:07,558 --> 00:04:12,348
+numbers are real. They come from a free, public list of word addresses.
+
+49
+00:04:12,728 --> 00:04:17,222
+A token comes in, for example, tea. The model goes to its row.
+
+50
+00:04:17,602 --> 00:04:24,239
+And it takes the whole row out. From now on, the model works with this address, and not with
+
+51
+00:04:24,239 --> 00:04:30,515
+the word. This is the very first step, every time. For GPT-2, the table had about fifty
+
+52
+00:04:30,515 --> 00:04:36,647
+thousand rows, and seven hundred and sixty eight numbers in each row, in its smallest
+
+53
+00:04:36,647 --> 00:04:42,419
+version. That is more than thirty eight million numbers, only for the addresses.
+
+54
+00:04:43,749 --> 00:04:49,659
+But wait. We asked two questions, hot and sweet, and we typed in the answers ourselves.
+
+55
+00:04:50,039 --> 00:04:55,375
+Who asks three hundred questions, about hundreds of thousands of words? Nobody!
+
+56
+00:04:55,755 --> 00:05:01,057
+The machine finds the addresses alone. And to see how, let us play a little game.
+
+57
+00:05:02,387 --> 00:05:07,061
+I will show you a word that you have never seen. Blimka. I made it up.
+
+58
+00:05:07,441 --> 00:05:10,595
+First sentence. I poured a hot cup of blimka.
+
+59
+00:05:10,975 --> 00:05:13,163
+Second. She drinks blimka with milk.
+
+60
+00:05:13,543 --> 00:05:15,794
+And third. This blimka is too sweet!
+
+61
+00:05:16,174 --> 00:05:22,138
+So, where does blimka live? With the drinks, next to tea! And nobody told you what it means.
+
+62
+00:05:22,138 --> 00:05:24,796
+You looked at the words around it. A word
+
+63
+00:05:24,796 --> 00:05:28,232
+is known by its neighbours. That is the whole secret.
+
+64
+00:05:29,562 --> 00:05:32,864
+The machine plays the same game, with billions of
+
+65
+00:05:32,864 --> 00:05:36,772
+words. In the beginning, every word gets a random address.
+
+66
+00:05:37,152 --> 00:05:42,813
+Then it reads a piece of text. She poured a hot cup of tea, and sat down near the window.
+
+67
+00:05:43,193 --> 00:05:47,890
+Hot, cup, and sat stand near tea. So they are pulled a tiny bit closer.
+
+68
+00:05:48,270 --> 00:05:51,407
+Then it picks a few random words, that were not
+
+69
+00:05:51,407 --> 00:05:55,277
+there. Bicycle, and lion. They are pushed a tiny bit away.
+
+70
+00:05:55,657 --> 00:06:02,267
+And then the next piece of text, and the next. Pull and push, again and again. After a very
+
+71
+00:06:02,267 --> 00:06:08,660
+long time, tea and coffee end up side by side. Not because they often stand next to each
+
+72
+00:06:08,660 --> 00:06:15,270
+other, but because they have the same neighbours. Hot. Cup. Milk. In 2013, a team at Google
+
+73
+00:06:15,270 --> 00:06:19,338
+made this idea fast and famous. They called it word2vec.
+
+74
+00:06:20,668 --> 00:06:25,682
+Let us do it once by hand, in the simplest way. We only count the neighbours.
+
+75
+00:06:26,062 --> 00:06:32,403
+Maya reads a small pile of old letters. And she counts how often each word stands near cup,
+
+76
+00:06:32,403 --> 00:06:34,214
+near sugar, and near road.
+
+77
+00:06:34,594 --> 00:06:39,402
+Tea. Three times near cup, four times near sugar, and never near road.
+
+78
+00:06:39,782 --> 00:06:41,831
+Coffee. Four, three, and zero.
+
+79
+00:06:42,211 --> 00:06:44,853
+And bicycle. Zero, zero, and five.
+
+80
+00:06:45,233 --> 00:06:51,299
+So each word now has an address with three numbers, and it came only from counting. And you
+
+81
+00:06:51,299 --> 00:06:56,432
+can already see it. Tea and coffee look alike, and bicycle is very different.
+
+82
+00:06:57,762 --> 00:07:01,397
+Now we need one number that says how similar two words
+
+83
+00:07:01,397 --> 00:07:04,899
+are. There is a beautiful way to do it, with arrows.
+
+84
+00:07:05,279 --> 00:07:08,683
+We draw each address as an arrow, that starts at
+
+85
+00:07:08,683 --> 00:07:12,159
+zero. For the picture, we use only cup and sugar.
+
+86
+00:07:12,539 --> 00:07:17,745
+Tea goes three to the right, and four up. Coffee goes four to the right, and three up.
+
+87
+00:07:18,125 --> 00:07:24,188
+Now look at the angle between them. It is small. So they point in almost the same direction,
+
+88
+00:07:24,188 --> 00:07:26,363
+and that means a similar meaning.
+
+89
+00:07:26,743 --> 00:07:33,840
+To get a number, multiply the pairs and add them. Three times four, plus four times three, is
+
+90
+00:07:33,840 --> 00:07:40,556
+twenty four. Then the length of each arrow. For tea, it is five. And for coffee, five as
+
+91
+00:07:40,556 --> 00:07:44,372
+well. Now divide. Twenty four, by five times five,
+
+92
+00:07:44,372 --> 00:07:48,722
+is zero point nine six. This is called cosine similarity.
+
+93
+00:07:49,102 --> 00:07:55,752
+But why the angle, and not the distance? Here is cocoa. Six, and eight. Maya found it twice
+
+94
+00:07:55,752 --> 00:07:59,187
+as often as tea, so its arrow is twice as long.
+
+95
+00:07:59,187 --> 00:08:03,864
+But the direction is exactly the same. So the similarity is one.
+
+96
+00:08:04,244 --> 00:08:11,075
+And bicycle? It has nothing in common with tea, so it gets zero. So, close to one means very
+
+97
+00:08:11,075 --> 00:08:14,564
+similar. Close to zero means nothing in common.
+
+98
+00:08:15,894 --> 00:08:19,202
+The same sum in Python takes only a few lines.
+
+99
+00:08:19,582 --> 00:08:21,904
+Here are our four words, with their counts.
+
+100
+00:08:22,284 --> 00:08:28,680
+This is the rule that we just used. Multiply and add, and then divide by the two lengths.
+
+101
+00:08:29,060 --> 00:08:30,628
+And we print three pairs.
+
+102
+00:08:31,008 --> 00:08:37,613
+And there they are. Zero point nine six. One. And zero. Exactly like our sum by hand.
+
+103
+00:08:38,943 --> 00:08:46,092
+Now the real thing. Here are word addresses that were learned from a giant pile of web pages,
+
+104
+00:08:46,092 --> 00:08:49,781
+encyclopedia articles, news, and film subtitles.
+
+105
+00:08:50,161 --> 00:08:57,203
+spaCy is a free Python package. We install it, and we download its large English word list.
+
+106
+00:08:57,203 --> 00:08:59,911
+It is about four hundred megabytes.
+
+107
+00:09:00,291 --> 00:09:03,138
+We ask for tea, and we look at its address.
+
+108
+00:09:03,518 --> 00:09:05,944
+Then we compare tea with four other words.
+
+109
+00:09:06,324 --> 00:09:13,425
+Three hundred numbers. And look! Coffee, zero point seven five. Cup, zero point five. Doctor,
+
+110
+00:09:13,425 --> 00:09:20,221
+zero point two seven. And bicycle, only zero point two. Nobody typed this in. The machine
+
+111
+00:09:20,221 --> 00:09:22,359
+learned it, only by reading.
+
+112
+00:09:23,689 --> 00:09:29,319
+And now, let us look at a real map. I took twenty five words from this list, and let the
+
+113
+00:09:29,319 --> 00:09:34,566
+computer squeeze their three hundred numbers down to two, so that we can see them.
+
+114
+00:09:34,946 --> 00:09:41,465
+They start anywhere. And now, each one goes to its real place. Drinks. Animals. Things that
+
+115
+00:09:41,465 --> 00:09:47,913
+roll. Doctors and hospitals. Feelings. It is Maya's town! But this time, it is calculated.
+
+116
+00:09:48,293 --> 00:09:54,511
+Look at the small families inside the big ones. Dog, cat, puppy, and kitten live in one
+
+117
+00:09:54,511 --> 00:09:59,155
+street. The wild ones, lion and tiger, live a little further out.
+
+118
+00:09:59,535 --> 00:10:06,154
+But here is a surprise. Hot and cold are quite close. And so are happy and sad. Why? Because
+
+119
+00:10:06,154 --> 00:10:12,772
+they have the same neighbours. Hot water, cold water. I feel happy, I feel sad. So remember.
+
+120
+00:10:12,772 --> 00:10:18,887
+Close on the map does not mean the same. It means, used in the same kind of sentence.
+
+121
+00:10:20,217 --> 00:10:25,368
+Now comes the most famous trick. On this map, you can calculate with meaning.
+
+122
+00:10:25,748 --> 00:10:27,683
+Here is dog, and here is puppy.
+
+123
+00:10:28,063 --> 00:10:33,234
+The way from dog to puppy is a direction. It means something like, make it a baby.
+
+124
+00:10:33,614 --> 00:10:38,820
+Now we go to cat, and we take exactly the same way from there. Where do we land?
+
+125
+00:10:39,570 --> 00:10:45,927
+I tried it with the real numbers. Puppy, minus dog, plus cat. And the nearest word, of all
+
+126
+00:10:45,927 --> 00:10:52,283
+the words in the list, is kitten! Zero point eight seven. Even closer than cat itself. You
+
+127
+00:10:52,283 --> 00:10:58,852
+may have heard of another one. King, minus man, plus woman, is queen. That one works too, but
+
+128
+00:10:58,852 --> 00:11:05,350
+with a little help. The nearest word is really king itself, and queen comes right behind it.
+
+129
+00:11:05,350 --> 00:11:09,023
+So the words from the question are usually left out.
+
+130
+00:11:09,023 --> 00:11:12,555
+It is a lovely trick, but it does not always work.
+
+131
+00:11:13,885 --> 00:11:19,954
+So, what can we do with all this? Here is a job that you can use at work. Search by meaning.
+
+132
+00:11:20,334 --> 00:11:26,769
+A small web shop has three ready answers. One about passwords, one about orders, and one
+
+133
+00:11:26,769 --> 00:11:31,157
+about payment. A whole sentence can have an address too. The
+
+134
+00:11:31,157 --> 00:11:35,033
+simplest way is to take the average of all its words.
+
+135
+00:11:35,413 --> 00:11:41,516
+A customer writes, when will my package arrive. Now try the old way, and look for the same
+
+136
+00:11:41,516 --> 00:11:46,331
+words. Package? Arrive? Those words are in none of the three questions!
+
+137
+00:11:46,711 --> 00:11:51,355
+But on the map, we just look for the nearest neighbour. Where is my order. Found!
+
+138
+00:11:51,735 --> 00:11:58,531
+And the next customer writes, I forgot my login. Again, not one important word is the same.
+
+139
+00:11:58,531 --> 00:12:05,252
+And still, the nearest one is, how do I reset my password. This is called semantic search.
+
+140
+00:12:05,252 --> 00:12:07,791
+Semantic simply means, by meaning.
+
+141
+00:12:09,121 --> 00:12:14,533
+And here is that search, for real. It is the harder example of today, but it is short.
+
+142
+00:12:14,913 --> 00:12:19,001
+We load the same word list, and we write down our three answers.
+
+143
+00:12:19,381 --> 00:12:24,092
+For each question, we compare its address with the address of every answer.
+
+144
+00:12:24,472 --> 00:12:26,339
+Then we ask our two questions.
+
+145
+00:12:26,719 --> 00:12:33,189
+And it works. For the package, where is my order wins, with zero point eight three. For the
+
+146
+00:12:33,189 --> 00:12:39,376
+login, the password answer wins, with zero point eight nine. But see how high the other
+
+147
+00:12:39,376 --> 00:12:45,918
+scores are. An average of words is a rough tool. Real products use a special embedding model
+
+148
+00:12:45,918 --> 00:12:49,828
+that reads the whole sentence. The idea stays the same.
+
+149
+00:12:51,158 --> 00:12:54,149
+You meet embeddings every day, without seeing them.
+
+150
+00:12:54,529 --> 00:12:58,747
+In search, they find the right page, even if you use other words.
+
+151
+00:12:59,127 --> 00:13:04,764
+In shops and music apps, they can help to suggest things that live near the things you like.
+
+152
+00:13:05,144 --> 00:13:09,891
+They put thousands of customer messages into groups, all by themselves.
+
+153
+00:13:10,271 --> 00:13:16,072
+And later in this series, they will help a chatbot find the right page in your own documents.
+
+154
+00:13:17,402 --> 00:13:21,113
+But Maya has one big problem. And its name is bank.
+
+155
+00:13:21,493 --> 00:13:27,331
+Is it the bank of a river, or the bank with the money? It is one word, so in this kind of
+
+156
+00:13:27,331 --> 00:13:29,233
+list, it gets only one house.
+
+157
+00:13:29,613 --> 00:13:36,275
+So it stands somewhere between the two. Zero point five seven to money, and zero point four
+
+158
+00:13:36,275 --> 00:13:40,741
+two to river. A bit of both, and not quite right for anybody.
+
+159
+00:13:41,121 --> 00:13:44,378
+What would help? The sentence! We sat on the grassy
+
+160
+00:13:44,378 --> 00:13:47,764
+bank, and fished. Now it must move towards the river.
+
+161
+00:13:48,144 --> 00:13:54,140
+She opened an account at the bank. Now it must move towards the money. Modern language models
+
+162
+00:13:54,140 --> 00:14:00,072
+do exactly this. They start with one address from the table, and then the other words in the
+
+163
+00:14:00,072 --> 00:14:03,553
+sentence move it. How do they know which words matter?
+
+164
+00:14:03,553 --> 00:14:06,906
+That is called attention, and it is our next lesson.
+
+165
+00:14:08,236 --> 00:14:10,567
+Let us clear up the most common mistakes.
+
+166
+00:14:10,947 --> 00:14:12,473
+Many people think this.
+
+167
+00:14:12,853 --> 00:14:19,380
+The numbers are facts about the world. No. They only copy how people write. If the texts are
+
+168
+00:14:19,380 --> 00:14:23,282
+unfair to a group of people, the map can be unfair too.
+
+169
+00:14:23,662 --> 00:14:29,950
+And, I can mix addresses from two different models. No. Every model draws its own map, so an
+
+170
+00:14:29,950 --> 00:14:32,957
+address from one means nothing on the other.
+
+171
+00:14:33,337 --> 00:14:34,742
+So do this instead.
+
+172
+00:14:35,122 --> 00:14:39,186
+Use one and the same model, for everything you want to compare.
+
+173
+00:14:39,566 --> 00:14:44,598
+And test it with your own examples, because close does not always mean correct.
+
+174
+00:14:45,928 --> 00:14:49,916
+Time for a quick quiz. Pause the video if you need more time.
+
+175
+00:14:50,296 --> 00:14:57,188
+Question one. On our small map, hot chocolate lives at eight, seven. And a cold juice lives
+
+176
+00:14:57,188 --> 00:15:03,171
+at four, four. How far apart are they? A, three. B, four. C, five. Or D, seven?
+
+177
+00:15:03,921 --> 00:15:10,546
+The answer is C. Four steps across, and three steps down. Sixteen plus nine is twenty five,
+
+178
+00:15:10,546 --> 00:15:13,676
+and the square root of twenty five is five.
+
+179
+00:15:15,006 --> 00:15:20,304
+Question two. On the real map, hot and cold live quite close together. Why?
+
+180
+00:15:21,054 --> 00:15:27,304
+Is it A, because the computer made a mistake? B, because they are used in the same kind of
+
+181
+00:15:27,304 --> 00:15:33,555
+sentences? C, because they mean the same? Or D, because they have almost the same letters?
+
+182
+00:15:34,305 --> 00:15:40,257
+The answer is B. The map is built from neighbours. And hot and cold have many of the same
+
+183
+00:15:40,257 --> 00:15:43,067
+neighbours, like water, weather, and food.
+
+184
+00:15:44,397 --> 00:15:48,482
+Very good. Let us put it all together, in five short lines.
+
+185
+00:15:48,862 --> 00:15:52,603
+An embedding is a list of numbers, the address of a meaning.
+
+186
+00:15:52,983 --> 00:15:55,228
+Similar words live close together.
+
+187
+00:15:55,608 --> 00:16:00,507
+Nobody types the addresses in. They are learned from the neighbours of each word.
+
+188
+00:16:00,887 --> 00:16:04,531
+Cosine similarity compares the directions. Near one
+
+189
+00:16:04,531 --> 00:16:08,032
+means similar, near zero means nothing in common.
+
+190
+00:16:08,412 --> 00:16:13,514
+And one house is not enough for a word like bank. It needs the sentence around it.
+
+191
+00:16:14,844 --> 00:16:21,316
+Here is your homework. Take a sheet of paper, and draw a cross. Left to right means, cheap to
+
+192
+00:16:21,316 --> 00:16:24,588
+expensive. Bottom to top means, quiet to noisy.
+
+193
+00:16:24,968 --> 00:16:30,603
+Now give eight things from your home an address, with two numbers from zero to ten. Your
+
+194
+00:16:30,603 --> 00:16:36,303
+fridge, your phone, your alarm clock. Which two are the closest neighbours? And does that
+
+195
+00:16:36,303 --> 00:16:39,889
+make sense? Write your biggest surprise in the comments.
+
+196
+00:16:41,219 --> 00:16:43,234
+Thank you for learning with me today.
+
+197
+00:16:43,614 --> 00:16:49,283
+If you can now see words on a map, please like the video, share it with a friend, and
+
+198
+00:16:49,283 --> 00:16:51,150
+subscribe to Gradient Gully.
+
+199
+00:16:51,530 --> 00:16:57,865
+In the next lesson, we go to a noisy party, and we follow one single voice. It shows how AI
+
+200
+00:16:57,865 --> 00:17:02,320
+knows which words matter. It is called attention. See you there!
