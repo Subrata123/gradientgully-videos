@@ -1,0 +1,755 @@
+1
+00:00:00,450 --> 00:00:06,031
+Welcome back to Gradient Gully! This is lesson four of our generative AI series.
+
+2
+00:00:06,411 --> 00:00:12,821
+Last time, a language model gave a score to every word on its wall. And I told you a small
+
+3
+00:00:12,821 --> 00:00:16,596
+secret. They are not really words. They are pieces of
+
+4
+00:00:16,596 --> 00:00:20,513
+words. Today we open the box, and look at those pieces.
+
+5
+00:00:21,843 --> 00:00:27,703
+This is Meera. She has a small shop, and she makes name signs for children's doors. She
+
+6
+00:00:27,703 --> 00:00:31,677
+builds them from toy bricks, with one letter on each brick.
+
+7
+00:00:32,057 --> 00:00:36,853
+Little Tara wants a sign. T, A, R, A. Four bricks, and it is done.
+
+8
+00:00:37,233 --> 00:00:43,094
+But the next order is, happy birthday. That is thirteen bricks, one after the other. And then
+
+9
+00:00:43,094 --> 00:00:45,173
+come fifty more orders like this.
+
+10
+00:00:45,553 --> 00:00:50,925
+Meera is slow, and she is tired. So she asks herself, do I have the right bricks?
+
+11
+00:00:52,625 --> 00:00:55,538
+She thinks about three ways to fill her store
+
+12
+00:00:55,538 --> 00:00:58,969
+room. Let us test each one with the word, watermelon.
+
+13
+00:00:59,349 --> 00:01:06,023
+Way one. Only letters. She needs just twenty six boxes. But watermelon takes ten bricks. A
+
+14
+00:01:06,023 --> 00:01:08,322
+small store, but a lot of work.
+
+15
+00:01:08,702 --> 00:01:15,633
+Way two. One brick for every whole word. Now watermelon is one single brick. Very fast! But
+
+16
+00:01:15,633 --> 00:01:22,107
+look at the store room. Boxes without end, and every day somebody invents a new word.
+
+17
+00:01:22,487 --> 00:01:26,546
+Way three. Useful pieces. Water, and melon. Two bricks.
+
+18
+00:01:26,546 --> 00:01:29,645
+Not too many boxes, and not too much work.
+
+19
+00:01:30,025 --> 00:01:36,472
+Now a boy comes in, and his name is Zoravar. With letters, no problem, but seven bricks. With
+
+20
+00:01:36,472 --> 00:01:42,919
+whole words, she is stuck. No such brick! With pieces, she builds it from three. So way three
+
+21
+00:01:42,919 --> 00:01:47,702
+is the winner. It is quick for common words, and it never gets stuck.
+
+22
+00:01:49,032 --> 00:01:55,353
+A language model chose the same way. It does not read letters, and it does not read whole
+
+23
+00:01:55,353 --> 00:01:57,484
+words. It reads useful pieces.
+
+24
+00:01:57,864 --> 00:02:04,093
+Each piece is called a token. And the small program that snaps your text into tokens is
+
+25
+00:02:04,093 --> 00:02:10,681
+called the tokenizer. It works before the model even begins. So remember this picture. Token
+
+26
+00:02:10,681 --> 00:02:15,550
+means brick. Tokenizer means the one who snaps the text into bricks.
+
+27
+00:02:16,880 --> 00:02:24,758
+Now let us snap a real sentence. These are real tokens, from a public token list by OpenAI,
+
+28
+00:02:24,758 --> 00:02:27,095
+the company behind ChatGPT.
+
+29
+00:02:27,475 --> 00:02:31,511
+Here is the sentence. Unbelievable! My grandmother plays cricket.
+
+30
+00:02:31,891 --> 00:02:35,951
+And now, watch. Un. Bel. Ievable. Exclamation mark.
+
+31
+00:02:35,951 --> 00:02:40,408
+My. Grandmother. Plays. Cricket. Full stop. Nine tokens.
+
+32
+00:02:40,788 --> 00:02:46,947
+Look at the difference. Grandmother is a long word, but it is so common that it has its own
+
+33
+00:02:46,947 --> 00:02:53,174
+brick. Unbelievable is rarer, so it is built from three. And the cuts are not always where a
+
+34
+00:02:53,174 --> 00:02:56,964
+teacher would cut. Even the exclamation mark is a brick.
+
+35
+00:02:57,344 --> 00:03:03,630
+And do you see the small open box in front of some words? That is a blank space. The space
+
+36
+00:03:03,630 --> 00:03:06,634
+does not sit between the bricks. It is part
+
+37
+00:03:06,634 --> 00:03:10,475
+of the next brick. So, space grandmother, is one piece.
+
+38
+00:03:11,805 --> 00:03:17,785
+But a computer cannot calculate with bricks. It needs numbers. So there is one more step.
+
+39
+00:03:18,165 --> 00:03:19,544
+Your text comes in.
+
+40
+00:03:19,924 --> 00:03:22,430
+The tokenizer snaps it into tokens.
+
+41
+00:03:22,810 --> 00:03:27,046
+Each token has a fixed number in the list, like the number
+
+42
+00:03:27,046 --> 00:03:30,916
+on a box in Meera's store room. This is the token ID.
+
+43
+00:03:31,296 --> 00:03:37,715
+The model sees only these numbers. And it gives back a number too, the ID of the next token.
+
+44
+00:03:38,095 --> 00:03:44,124
+The tokenizer looks it up, and turns it back into text, for you. In the last lesson we had
+
+45
+00:03:44,124 --> 00:03:47,340
+one score for each word on the wall. Now you can
+
+46
+00:03:47,340 --> 00:03:51,025
+say it correctly. One score for each token in the list.
+
+47
+00:03:52,355 --> 00:03:55,521
+The list is very exact. Tiny changes in your
+
+48
+00:03:55,521 --> 00:03:59,191
+text give other bricks. These are the real numbers.
+
+49
+00:03:59,571 --> 00:04:05,118
+Happy, with a capital letter, is number thirty seven thousand, four hundred and eight.
+
+50
+00:04:05,498 --> 00:04:09,700
+The same word with a small letter is another brick, with another number.
+
+51
+00:04:10,080 --> 00:04:12,977
+Put a space in front, and it is a third brick!
+
+52
+00:04:13,357 --> 00:04:19,732
+And shouting it, in all capitals, takes two. H, and, appy. For you, this is the same word
+
+53
+00:04:19,732 --> 00:04:26,321
+four times. For the model, they are different numbers. It must learn from many examples that
+
+54
+00:04:26,321 --> 00:04:28,183
+they mean almost the same.
+
+55
+00:04:29,513 --> 00:04:32,437
+You can try this yourself, with a few lines
+
+56
+00:04:32,437 --> 00:04:36,040
+of Python. If you have never used Python, just watch.
+
+57
+00:04:36,420 --> 00:04:41,282
+There is a free package from OpenAI, called tiktoken. We install
+
+58
+00:04:41,282 --> 00:04:45,004
+it once, and then we load one of its token lists.
+
+59
+00:04:45,384 --> 00:04:48,392
+We give it a text, and it gives us the IDs.
+
+60
+00:04:48,772 --> 00:04:51,886
+Then we turn each number back into its piece of text.
+
+61
+00:04:52,266 --> 00:04:59,108
+And here is the result. Happy. Space birthday. A comma. And then our friend Zoravar, in three
+
+62
+00:04:59,108 --> 00:05:05,876
+pieces, exactly as in Meera's shop. Z, or, avar. Seven tokens in all. And at the end, we put
+
+63
+00:05:05,876 --> 00:05:11,246
+the pieces together again, and the sentence is complete. Nothing is lost.
+
+64
+00:05:12,576 --> 00:05:17,231
+Now the best question of this lesson. Who decides which pieces get a brick?
+
+65
+00:05:17,981 --> 00:05:23,056
+Did somebody sit down, and write a list of two hundred thousand pieces? No.
+
+66
+00:05:23,436 --> 00:05:27,770
+The pieces are found by counting. And the rule is so simple that
+
+67
+00:05:27,770 --> 00:05:31,359
+you can do it with a pencil. Let us go back to Meera.
+
+68
+00:05:32,689 --> 00:05:38,283
+Meera keeps her letter bricks. But she looks into her order book, and she asks, which two
+
+69
+00:05:38,283 --> 00:05:43,501
+bricks do I put next to each other again and again? Those two, I can glue together.
+
+70
+00:05:43,881 --> 00:05:48,890
+Here are four orders. Ring, king, sing, and rain. All in single letters.
+
+71
+00:05:49,270 --> 00:05:55,827
+Now count the neighbours. I and N stand together four times. Once in each word! N and G,
+
+72
+00:05:55,827 --> 00:05:59,105
+three times. All the other pairs, only once.
+
+73
+00:05:59,485 --> 00:06:05,467
+So the winner is, I N. She glues these two together, everywhere. That is her first new brick.
+
+74
+00:06:05,847 --> 00:06:12,210
+Now she counts again. The new brick, and the G, stand together three times. So she glues them
+
+75
+00:06:12,210 --> 00:06:15,015
+too. And a brick is born, that says, ing.
+
+76
+00:06:15,395 --> 00:06:22,170
+And now comes the magic. A new order, that she has never seen before. Spring! S, P, R, and,
+
+77
+00:06:22,170 --> 00:06:28,423
+ing. Four bricks, and not six. She never planned for this word. The counting did it.
+
+78
+00:06:29,753 --> 00:06:33,071
+That was the whole method. Count the pairs, glue the
+
+79
+00:06:33,071 --> 00:06:36,707
+most frequent one, and begin again. It has a proper name.
+
+80
+00:06:37,087 --> 00:06:43,984
+In nineteen ninety four, a programmer called Philip Gage described it, as a way to make files
+
+81
+00:06:43,984 --> 00:06:48,138
+smaller. He called it byte pair encoding. In short, BPE.
+
+82
+00:06:48,518 --> 00:06:55,376
+In 2015, three researchers used the same idea for machine translation, so that a computer
+
+83
+00:06:55,376 --> 00:06:57,841
+could handle rare and new words.
+
+84
+00:06:58,221 --> 00:07:05,364
+And today, language models like the GPT family use a version of it. They just do not count
+
+85
+00:07:05,364 --> 00:07:08,855
+four words. They count a giant pile of text.
+
+86
+00:07:10,185 --> 00:07:13,644
+Now a harder one. This time, some orders come more
+
+87
+00:07:13,644 --> 00:07:17,172
+often than others. And we let Python do the gluing.
+
+88
+00:07:17,552 --> 00:07:24,253
+Play was ordered five times. Stay, four times. Player, three. And playing, two. And each word
+
+89
+00:07:24,253 --> 00:07:26,774
+starts as a list of single letters.
+
+90
+00:07:27,154 --> 00:07:32,373
+In each round, we count all the pairs. A pair in a popular word counts more.
+
+91
+00:07:32,753 --> 00:07:36,659
+We take the pair with the highest count, and we glue it, everywhere.
+
+92
+00:07:37,039 --> 00:07:43,728
+Look at the result. First, A and Y, fourteen times. It is in all four words. Then P and L.
+
+93
+00:07:43,728 --> 00:07:50,565
+And in round three, the word, play, is born! Two rounds later, stay. Nobody told the program
+
+94
+00:07:50,565 --> 00:07:52,943
+what a word is. It only counted.
+
+95
+00:07:54,273 --> 00:07:58,446
+We stopped after five rounds. So when does a real tokenizer
+
+96
+00:07:58,446 --> 00:08:02,194
+stop? When the list is as long as its makers want it.
+
+97
+00:08:02,574 --> 00:08:07,987
+For GPT-2, in 2019, that was about fifty thousand tokens.
+
+98
+00:08:08,367 --> 00:08:13,110
+The list for the first GPT-4 has about one hundred thousand.
+
+99
+00:08:13,490 --> 00:08:20,285
+And the list for GPT-4o, the one that we used today, has about two hundred thousand. A few of
+
+100
+00:08:20,285 --> 00:08:26,861
+them are special signs, like the one that means, the text ends here. And every list starts
+
+101
+00:08:26,861 --> 00:08:31,026
+from the smallest building blocks of computer text. So no
+
+102
+00:08:31,026 --> 00:08:34,679
+word, no name, and no emoji can ever get it stuck.
+
+103
+00:08:36,009 --> 00:08:39,864
+Now you can understand a famous weakness of AI. Ask
+
+104
+00:08:39,864 --> 00:08:43,947
+somebody, how many times is the letter R in raspberry?
+
+105
+00:08:44,697 --> 00:08:48,518
+You look at the letters, and you count. One, two, three. Easy.
+
+106
+00:08:48,898 --> 00:08:54,656
+But what does the model get? In the middle of a sentence, this whole word is one single
+
+107
+00:08:54,656 --> 00:09:00,746
+brick. And then, only a number. One hundred and thirty four thousand, four hundred and four.
+
+108
+00:09:00,746 --> 00:09:06,637
+Where is the R? It is not there! It is like asking how many windows a house has, when you
+
+109
+00:09:06,637 --> 00:09:08,424
+only see its street number.
+
+110
+00:09:08,804 --> 00:09:14,719
+There is a simple trick. Spell the word, with spaces between the letters. Now each letter is
+
+111
+00:09:14,719 --> 00:09:20,441
+its own brick, and the model can count them. Newer models often get such questions right,
+
+112
+00:09:20,441 --> 00:09:26,421
+because they learned how words are spelled, or they write it out first. But if letters really
+
+113
+00:09:26,421 --> 00:09:29,635
+matter to you, spell it out, and check the answer.
+
+114
+00:09:30,965 --> 00:09:38,341
+Here is another surprise. The same question, in four languages. Where is my order? First, we
+
+115
+00:09:38,341 --> 00:09:40,826
+use the older list, from GPT-4.
+
+116
+00:09:41,206 --> 00:09:43,491
+In English, it takes five tokens.
+
+117
+00:09:43,871 --> 00:09:47,036
+In Hindi, eighteen. For the same short question!
+
+118
+00:09:47,416 --> 00:09:53,752
+In Bengali, twenty four. And in Tamil, twenty three. Why? Because the gluing was done on a
+
+119
+00:09:53,752 --> 00:09:57,203
+pile of text with a lot of English in it. English
+
+120
+00:09:57,203 --> 00:10:01,357
+got the big bricks. Other scripts were left with tiny ones.
+
+121
+00:10:01,737 --> 00:10:08,598
+The newer list is much fairer. Hindi, eight. Bengali, eight. Tamil, seven. But English still
+
+122
+00:10:08,598 --> 00:10:15,311
+needs only five. Researchers looked at many languages in 2023, and in the worst cases, one
+
+123
+00:10:15,311 --> 00:10:19,860
+language needed up to fifteen times more tokens than another.
+
+124
+00:10:21,190 --> 00:10:24,518
+So why should you care? Because tokens are the coins
+
+125
+00:10:24,518 --> 00:10:28,038
+of this whole world. Three things are measured in them.
+
+126
+00:10:28,418 --> 00:10:34,433
+Money. If you build something with an AI service, you usually pay for each token. The ones
+
+127
+00:10:34,433 --> 00:10:36,839
+you send, and the ones you get back.
+
+128
+00:10:37,219 --> 00:10:42,682
+Speed. The answer is written token by token. So a long answer takes longer.
+
+129
+00:10:43,062 --> 00:10:46,731
+And space. A model can only look at a limited number
+
+130
+00:10:46,731 --> 00:10:50,401
+of tokens at one time. We will see that in a moment.
+
+131
+00:10:51,731 --> 00:10:54,993
+First, the money. There is a handy rule for English.
+
+132
+00:10:55,373 --> 00:11:02,103
+One token is about four letters, or three quarters of a word. So one hundred tokens are about
+
+133
+00:11:02,103 --> 00:11:08,182
+seventy five words. Newer lists can be a bit different, so it is only a rough guide.
+
+134
+00:11:08,562 --> 00:11:15,165
+Now let us calculate. Suppose that one million tokens cost two dollars to send, and ten
+
+135
+00:11:15,165 --> 00:11:19,188
+dollars to receive. These prices are only my example.
+
+136
+00:11:19,568 --> 00:11:23,495
+You send a letter of seven hundred and fifty words. That
+
+137
+00:11:23,495 --> 00:11:27,492
+is about one thousand tokens. It costs a fifth of a cent.
+
+138
+00:11:27,872 --> 00:11:34,514
+The answer has three hundred words. About four hundred tokens. Less text, but it costs more,
+
+139
+00:11:34,514 --> 00:11:39,279
+because the tokens that the AI writes usually have a higher price.
+
+140
+00:11:39,659 --> 00:11:46,024
+Together, about half a cent. That is almost nothing. But a shop that does this a thousand
+
+141
+00:11:46,024 --> 00:11:51,746
+times a day pays six dollars, every day. So a shorter answer really saves money.
+
+142
+00:11:53,076 --> 00:11:59,502
+And now, the space. Imagine a tray on Meera's table. Everything the model can look at must
+
+143
+00:11:59,502 --> 00:12:05,072
+lie on this tray. Your question, the earlier messages, and its own answer too.
+
+144
+00:12:05,452 --> 00:12:11,627
+Here is a tiny tray, for only twelve tokens. My name is Tara. I like red bricks.
+
+145
+00:12:12,007 --> 00:12:18,569
+Now the talk goes on. New bricks come in from the right. But the tray is full! So the oldest
+
+146
+00:12:18,569 --> 00:12:21,850
+ones fall off on the left. My. Name. Is. Tara.
+
+147
+00:12:22,230 --> 00:12:28,646
+And now, if you ask for the name, the model cannot see it any more. This tray is called the
+
+148
+00:12:28,646 --> 00:12:35,203
+context window. Real ones are far bigger. Many models today can take hundreds of thousands of
+
+149
+00:12:35,203 --> 00:12:41,619
+tokens, and some take a million. What happens when it is full depends on the app. Some drop
+
+150
+00:12:41,619 --> 00:12:48,176
+the oldest part, some write a short summary, and some just stop. So in a very long chat, tell
+
+151
+00:12:48,176 --> 00:12:51,843
+the important things once more, or start a new chat.
+
+152
+00:12:53,173 --> 00:12:55,504
+Let us clear up the most common mistakes.
+
+153
+00:12:55,884 --> 00:12:57,407
+Many people think this.
+
+154
+00:12:57,787 --> 00:13:01,568
+One token is one word. No. It can be a whole word,
+
+155
+00:13:01,568 --> 00:13:05,274
+a part of a word, a comma, or a part of an emoji.
+
+156
+00:13:05,654 --> 00:13:11,540
+And, every AI cuts text in the same way. No. Each model family has its own list.
+
+157
+00:13:11,920 --> 00:13:13,325
+So do this instead.
+
+158
+00:13:13,705 --> 00:13:19,442
+Count with the tokenizer of your own model. The rule of thumb is only for a quick guess.
+
+159
+00:13:19,822 --> 00:13:23,611
+And write normally! You do not need to cut your words
+
+160
+00:13:23,611 --> 00:13:27,973
+into tokens. Short and clear text saves tokens all by itself.
+
+161
+00:13:29,303 --> 00:13:33,291
+Time for a quick quiz. Pause the video if you need more time.
+
+162
+00:13:33,671 --> 00:13:40,162
+Question one. You write an English text with six hundred words. About how many tokens is
+
+163
+00:13:40,162 --> 00:13:43,630
+that, by our rule? A, one hundred and fifty. B,
+
+164
+00:13:43,630 --> 00:13:48,129
+four hundred and fifty. C, eight hundred. Or D, six thousand?
+
+165
+00:13:48,879 --> 00:13:55,802
+The answer is C. One token is about three quarters of a word. So you need more tokens than
+
+166
+00:13:55,802 --> 00:14:01,263
+words. Six hundred, divided by zero point seven five, is eight hundred.
+
+167
+00:14:02,593 --> 00:14:06,591
+Question two. Why can an AI miscount the letters in a word?
+
+168
+00:14:07,341 --> 00:14:13,720
+Is it A, because it cannot count to ten? B, because it gets token numbers, and not single
+
+169
+00:14:13,720 --> 00:14:20,172
+letters? C, because the word is not in its training text? Or D, because it reads too fast?
+
+170
+00:14:20,922 --> 00:14:24,272
+The answer is B. The letters are hidden inside the
+
+171
+00:14:24,272 --> 00:14:27,690
+brick. The model only gets the number of the brick.
+
+172
+00:14:29,020 --> 00:14:33,110
+Very good. Let us put it all together, in five short lines.
+
+173
+00:14:33,490 --> 00:14:38,439
+A token is one piece of text. A word, a part of a word, or a sign.
+
+174
+00:14:38,819 --> 00:14:43,477
+The tokenizer snaps text into tokens, and each token has a number.
+
+175
+00:14:43,857 --> 00:14:47,003
+The pieces are found by counting neighbours, and
+
+176
+00:14:47,003 --> 00:14:50,084
+gluing the most frequent pair, again and again.
+
+177
+00:14:50,464 --> 00:14:55,993
+The model does not see single letters. So for spelling and counting, spell the word out.
+
+178
+00:14:56,373 --> 00:15:01,012
+And money, speed, and the context window are all measured in tokens.
+
+179
+00:15:02,342 --> 00:15:08,380
+Here is your homework. All you need is a pencil. Write these four words in single letters.
+
+180
+00:15:08,380 --> 00:15:10,392
+Rain, train, brain, and drain.
+
+181
+00:15:10,772 --> 00:15:16,695
+Count the neighbours, and glue the most frequent pair, everywhere. Do that three times. If
+
+182
+00:15:16,695 --> 00:15:22,685
+two pairs are equal, take any one of them. Which brick is born? And then, use this brick to
+
+183
+00:15:22,685 --> 00:15:26,370
+build one new word. Write your new word in the comments.
+
+184
+00:15:27,700 --> 00:15:29,719
+Thank you for learning with me today.
+
+185
+00:15:30,099 --> 00:15:35,891
+If you can now see the bricks in every sentence, please like the video, share it with a
+
+186
+00:15:35,891 --> 00:15:38,554
+friend, and subscribe to Gradient Gully.
+
+187
+00:15:38,934 --> 00:15:44,975
+We have turned text into numbers. But these are only box numbers. They say nothing about the
+
+188
+00:15:44,975 --> 00:15:51,016
+meaning. In the next lesson, we put words on a city map, and numbers begin to carry meaning.
+
+189
+00:15:51,016 --> 00:15:53,774
+They are called embeddings. See you there!
