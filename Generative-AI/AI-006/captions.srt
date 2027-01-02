@@ -1,0 +1,767 @@
+1
+00:00:00,450 --> 00:00:06,072
+Welcome back to Gradient Gully! This is lesson six of our generative AI series.
+
+2
+00:00:06,452 --> 00:00:12,560
+Last time, we put every word on a map of meaning. But one word made trouble. Bank. Is it the
+
+3
+00:00:12,560 --> 00:00:18,733
+river bank, or the bank with the money? Only the other words in the sentence can tell. So how
+
+4
+00:00:18,733 --> 00:00:23,380
+does AI know which words to listen to? The answer is called attention.
+
+5
+00:00:24,710 --> 00:00:28,839
+This is Meera. She is at a big family party, and it is loud.
+
+6
+00:00:29,219 --> 00:00:35,138
+There is music from the keyboard. Her uncle talks about cricket. Two aunties discuss the
+
+7
+00:00:35,138 --> 00:00:38,502
+food. And her friend Kabir is telling her a story.
+
+8
+00:00:38,882 --> 00:00:42,304
+All these sounds reach her ears at the same time.
+
+9
+00:00:42,304 --> 00:00:46,635
+If each one were equally important, she would hear only noise.
+
+10
+00:00:47,015 --> 00:00:53,209
+But she does something wonderful. She turns Kabir up, and the others down. Nobody is switched
+
+11
+00:00:53,209 --> 00:00:55,007
+off. They are only quieter.
+
+12
+00:00:55,387 --> 00:01:02,180
+And then, across the room, her uncle calls, Meera! And at once, his voice is the loud one. So
+
+13
+00:01:02,180 --> 00:01:08,608
+this volume changes from moment to moment. Scientists call it the cocktail party effect.
+
+14
+00:01:09,938 --> 00:01:14,766
+A language model is in the same situation. But its guests are words.
+
+15
+00:01:15,146 --> 00:01:20,944
+For each word, it asks one question. How much should I listen to each of the others? The
+
+16
+00:01:20,944 --> 00:01:25,292
+answers are simple numbers. And this weighing is called attention.
+
+17
+00:01:26,622 --> 00:01:32,374
+Let us watch it happen, in one short sentence. The cat left the fish, because it was full.
+
+18
+00:01:32,754 --> 00:01:35,500
+Here are the words, standing in a row, like
+
+19
+00:01:35,500 --> 00:01:38,693
+guests. And now, a question for you. Who was full?
+
+20
+00:01:39,443 --> 00:01:45,758
+The cat, of course! When you read the little word, it, you connect it with the cat. Imagine a
+
+21
+00:01:45,758 --> 00:01:48,475
+lamp at this word. Its beams fall on all
+
+22
+00:01:48,475 --> 00:01:52,074
+the other words. And the brightest beam falls on cat.
+
+23
+00:01:52,454 --> 00:01:58,904
+Now I change only the last word. The cat left the fish, because it was rotten. And look! The
+
+24
+00:01:58,904 --> 00:02:01,008
+light swings over to the fish.
+
+25
+00:02:01,388 --> 00:02:07,218
+It is the same little word, it. But one new guest came in, and the whole light moved. The
+
+26
+00:02:07,218 --> 00:02:13,113
+numbers here are my own example. Together, they always make one hundred percent. So if one
+
+27
+00:02:13,113 --> 00:02:18,746
+word gets more light, the others get less. You will see real numbers in a few minutes.
+
+28
+00:02:20,076 --> 00:02:26,279
+But how does a word decide where to shine its light? Let us go back to the party. It is late
+
+29
+00:02:26,279 --> 00:02:30,054
+now, and Meera has a new problem. She needs a ride home.
+
+30
+00:02:30,434 --> 00:02:33,262
+So she carries a question in her mind. Who
+
+31
+00:02:33,262 --> 00:02:36,763
+can take me home? This question is called the query.
+
+32
+00:02:37,143 --> 00:02:43,555
+At this party, every guest wears a badge. Cricket. Food. Has a car. Taxi driver. The badge
+
+33
+00:02:43,555 --> 00:02:47,830
+says what you can get from this guest. It is called the key.
+
+34
+00:02:48,210 --> 00:02:54,865
+Now she compares her question with each badge. Cricket? No match. Zero. Food? Zero. Has a
+
+35
+00:02:54,865 --> 00:02:59,201
+car? A very good match. Three. Taxi driver? Good too. Two.
+
+36
+00:02:59,581 --> 00:03:05,577
+And only then does she listen. What a guest really tells her is called the value. I leave at
+
+37
+00:03:05,577 --> 00:03:11,507
+ten, come with me! From the best match, she takes the most. From the others, only a little.
+
+38
+00:03:12,837 --> 00:03:16,387
+These are three famous words. You will meet them in
+
+39
+00:03:16,387 --> 00:03:19,867
+every text about AI, so let us say them once more.
+
+40
+00:03:20,247 --> 00:03:22,080
+Query. What am I looking for?
+
+41
+00:03:22,830 --> 00:03:25,439
+Key. What do I offer? It is the badge.
+
+42
+00:03:25,819 --> 00:03:28,849
+Value. What do I really say, if you listen to me?
+
+43
+00:03:29,599 --> 00:03:35,858
+In the model, each word has all three at the same time. It asks, it wears a badge, and it has
+
+44
+00:03:35,858 --> 00:03:42,050
+something to say. And all three are lists of numbers, made from the address that we met last
+
+45
+00:03:42,050 --> 00:03:46,761
+time. How are they made? By dials, that the model learned in training.
+
+46
+00:03:48,091 --> 00:03:54,756
+Now let us calculate attention by hand. We take the cat that was full. To keep it small, we
+
+47
+00:03:54,756 --> 00:04:01,422
+listen to only three words. Cat, fish, and left. And each badge answers only two questions.
+
+48
+00:04:01,422 --> 00:04:03,546
+Is it living? And is it food?
+
+49
+00:04:04,296 --> 00:04:10,577
+The word, it, brings its query. Something that was full is probably alive. So living counts
+
+50
+00:04:10,577 --> 00:04:14,442
+two. And food counts one, because we are not quite sure.
+
+51
+00:04:14,822 --> 00:04:21,872
+Now the badges. Cat is living, so, one and zero. The fish is on a plate, so it is food. Zero
+
+52
+00:04:21,872 --> 00:04:27,926
+and one. And the word left is neither. Zero and zero. These are my own numbers.
+
+53
+00:04:28,306 --> 00:04:35,284
+Compare the query with each key. Multiply the pairs, and add. For the cat, two times one,
+
+54
+00:04:35,284 --> 00:04:42,106
+plus one times zero. That is two. For the fish, zero plus one. One. And for left, zero.
+
+55
+00:04:42,486 --> 00:04:49,363
+Next comes an old friend from lesson three. Softmax. Every score grows. One more point means
+
+56
+00:04:49,363 --> 00:04:56,016
+about two point seven times bigger. So we get seven point four, two point seven, and one.
+
+57
+00:04:56,016 --> 00:04:58,632
+Together, that is eleven point one.
+
+58
+00:04:59,012 --> 00:05:05,653
+And now we divide each one by the total. The cat gets sixty seven percent. The fish gets
+
+59
+00:05:05,653 --> 00:05:11,237
+twenty four. And left gets nine. Done! You have just calculated attention.
+
+60
+00:05:12,567 --> 00:05:19,134
+That was the easy one. Now it is your turn. What if the sentence ends with rotten? Then the
+
+61
+00:05:19,134 --> 00:05:25,485
+query changes. Living counts only one, and food counts two. Pause the video, and try it.
+
+62
+00:05:25,865 --> 00:05:30,695
+Ready? Here is what we had for full, on the left. And now rotten, on the right.
+
+63
+00:05:31,075 --> 00:05:37,848
+The cat has one times one, plus zero. Its score falls to one. So it gets twenty four percent.
+
+64
+00:05:38,228 --> 00:05:44,004
+The fish has zero, plus two times one. That is two. It gets sixty seven percent.
+
+65
+00:05:44,384 --> 00:05:47,175
+And left stays at zero, with nine percent.
+
+66
+00:05:47,555 --> 00:05:53,429
+So the keys did not change at all. Only the question changed. And this was enough to swing
+
+67
+00:05:53,429 --> 00:05:55,714
+the light from the cat to the fish.
+
+68
+00:05:57,044 --> 00:06:02,273
+Now we have percentages. But what does the word do with them? It mixes a drink.
+
+69
+00:06:02,653 --> 00:06:09,624
+Remember the map of meaning. Here is a tiny corner of it, with the values of our three words.
+
+70
+00:06:09,624 --> 00:06:15,396
+The cat is at ten, zero. The fish is at zero, ten. And left is at zero, zero.
+
+71
+00:06:15,776 --> 00:06:20,998
+The little word, it, stands somewhere in between. On its own, it could mean anything.
+
+72
+00:06:21,378 --> 00:06:27,746
+Now it takes a bit from everybody. Sixty seven percent from cat, twenty four from fish, and
+
+73
+00:06:27,746 --> 00:06:34,043
+nine from left. The first number becomes six point seven. And the second number, two point
+
+74
+00:06:34,043 --> 00:06:36,143
+four. And now, watch the word!
+
+75
+00:06:36,523 --> 00:06:42,723
+It has moved towards the cat. From now on, its address says, I am probably the cat. That is
+
+76
+00:06:42,723 --> 00:06:48,992
+the whole purpose of attention. Words collect meaning from each other. In a real model, this
+
+77
+00:06:48,992 --> 00:06:54,919
+mix is added on top of the old address, so the word does not forget where it came from.
+
+78
+00:06:56,249 --> 00:06:59,865
+Let us check our sum in Python. Just follow the idea.
+
+79
+00:07:00,245 --> 00:07:04,119
+Here is the query of the word, it. And here are the three keys.
+
+80
+00:07:04,499 --> 00:07:07,485
+Compare them all at once. The little at sign
+
+81
+00:07:07,485 --> 00:07:11,150
+does the work. It multiplies the pairs, and adds them.
+
+82
+00:07:11,530 --> 00:07:16,002
+Then softmax, in two lines. Grow, and divide by the total.
+
+83
+00:07:16,382 --> 00:07:18,484
+And at the end, we mix the values.
+
+84
+00:07:18,864 --> 00:07:25,634
+And there it is. Two, one, zero. Then the shares. And the new address, six point seven, and
+
+85
+00:07:25,634 --> 00:07:32,330
+two point four. Exactly our result. The famous paper from 2017 has one more small step. It
+
+86
+00:07:32,330 --> 00:07:36,049
+divides the scores by a fixed number, so that they
+
+87
+00:07:36,049 --> 00:07:39,397
+do not get too big. But the rest is the same.
+
+88
+00:07:40,727 --> 00:07:44,796
+So far, only one word was asking. But in a real model,
+
+89
+00:07:44,796 --> 00:07:49,393
+every word asks at the same time. Each word has its own lamp.
+
+90
+00:07:49,773 --> 00:07:56,460
+So we get a whole table. Each row is a word that asks. Each column is a word that is asked.
+
+91
+00:07:56,460 --> 00:08:03,221
+Bright means, it listens a lot. And these numbers are real! They are percentages from GPT-2,
+
+92
+00:08:03,221 --> 00:08:08,733
+an older model that is free for everyone. This row belongs to the word, it.
+
+93
+00:08:09,113 --> 00:08:14,900
+But why is one half of the table locked? Because a chat model writes from left to right. A
+
+94
+00:08:14,900 --> 00:08:20,815
+word may look at itself, and at the words before it. But never at the words that come later.
+
+95
+00:08:20,815 --> 00:08:26,409
+This lock is called a mask. Without it, the model could simply peek at the next word in
+
+96
+00:08:26,409 --> 00:08:28,788
+training, and it would learn nothing.
+
+97
+00:08:29,168 --> 00:08:35,031
+There are also models that are made for reading, and not for writing. They may look in both
+
+98
+00:08:35,031 --> 00:08:38,639
+directions. Because all words of a text work at the same
+
+99
+00:08:38,639 --> 00:08:42,504
+time, and look at each other, this is called self attention.
+
+100
+00:08:43,834 --> 00:08:48,087
+Would you like to see these beams yourself? Here is the whole program.
+
+101
+00:08:48,467 --> 00:08:55,610
+We load GPT-2, with a free package called transformers. The model is about half a gigabyte.
+
+102
+00:08:55,990 --> 00:08:59,808
+We give it our sentence, and we ask it to show its attention.
+
+103
+00:09:00,188 --> 00:09:06,052
+The model has twelve floors, and twelve listeners on each floor. I pick floor five, and
+
+104
+00:09:06,052 --> 00:09:09,422
+listener four. Python counts from zero, so that is
+
+105
+00:09:09,422 --> 00:09:12,454
+four, and three. And the six is our word, it.
+
+106
+00:09:12,834 --> 00:09:16,502
+And there is the answer. Cat, zero point six two.
+
+107
+00:09:16,502 --> 00:09:21,292
+Fish, zero point three one. And everything else, almost nothing.
+
+108
+00:09:22,622 --> 00:09:24,404
+Let us make this picture bright.
+
+109
+00:09:24,784 --> 00:09:31,304
+Sixty two percent for cat, and thirty one for fish. Nobody wrote a rule for this. The model
+
+110
+00:09:31,304 --> 00:09:36,176
+found it by itself, only by guessing the next word, again and again.
+
+111
+00:09:36,556 --> 00:09:42,497
+But why does the fish get so much? Think about the lock. When the model stands at the word,
+
+112
+00:09:42,497 --> 00:09:48,569
+it, it has not seen the word full yet! So it keeps both guests in the light. I also tried the
+
+113
+00:09:48,569 --> 00:09:53,335
+sentence with rotten. And the beams from this word were exactly the same.
+
+114
+00:09:53,715 --> 00:10:00,054
+Now a harder sentence. The girls saw the boy, and he smiled at them. We ask from the word,
+
+115
+00:10:00,054 --> 00:10:06,534
+he. Half of the light falls on boy. And one third falls on the very first word. Models often
+
+116
+00:10:06,534 --> 00:10:08,647
+leave their spare light there.
+
+117
+00:10:09,027 --> 00:10:15,160
+And now from the word, them. The same listener, in the same sentence. And the light jumps to
+
+118
+00:10:15,160 --> 00:10:18,827
+girls, with fifty seven percent. Is that not beautiful?
+
+119
+00:10:20,527 --> 00:10:25,141
+And now we can solve the problem from last time. Which bank
+
+120
+00:10:25,141 --> 00:10:29,131
+is it? We ask a listener on the top floor of GPT-2.
+
+121
+00:10:29,511 --> 00:10:32,984
+She opened an account at the bank. The strongest beam
+
+122
+00:10:32,984 --> 00:10:36,195
+goes to account. And the next one goes to opened.
+
+123
+00:10:36,575 --> 00:10:40,042
+They fished from the river bank. Now the light falls on
+
+124
+00:10:40,042 --> 00:10:43,572
+fished, and on river. That is exactly what you would do.
+
+125
+00:10:43,952 --> 00:10:49,985
+And does the word really move? I compared its address, after nine floors. Bank, in two
+
+126
+00:10:49,985 --> 00:10:56,298
+sentences about money. The similarity is zero point nine six. And bank with money, against
+
+127
+00:10:56,298 --> 00:11:02,541
+bank with the river? Only zero point eight. They started as one and the same word, at one
+
+128
+00:11:02,541 --> 00:11:05,628
+address. And the sentence pulled them apart.
+
+129
+00:11:06,958 --> 00:11:10,656
+I said that there are twelve listeners on each floor.
+
+130
+00:11:10,656 --> 00:11:14,843
+Why so many? Because one sentence holds many kinds of clues.
+
+131
+00:11:15,223 --> 00:11:19,935
+On Sunday, Kabir danced near the pool. Let us stand at the word danced.
+
+132
+00:11:20,315 --> 00:11:23,816
+One listener may ask, who? And it shines on Kabir.
+
+133
+00:11:24,196 --> 00:11:26,524
+Another one may ask, when? Sunday.
+
+134
+00:11:26,904 --> 00:11:29,638
+And a third one may ask, where? The pool.
+
+135
+00:11:30,018 --> 00:11:36,473
+Each of them has its own query, keys, and values. Together, this is called multi head
+
+136
+00:11:36,473 --> 00:11:43,384
+attention. A head is simply one listener. The smallest GPT-2 has one hundred and forty four
+
+137
+00:11:43,384 --> 00:11:50,446
+of them. Now, I have to be honest. In a real model, the jobs are not so tidy. Some heads have
+
+138
+00:11:50,446 --> 00:11:52,649
+a clear job, and many do not.
+
+139
+00:11:53,979 --> 00:11:59,759
+There is one thing that attention cannot do alone. It does not see the order of the words.
+
+140
+00:12:00,139 --> 00:12:06,115
+Kabir called Meera. Meera called Kabir. The same three guests are in the room, but it is a
+
+141
+00:12:06,115 --> 00:12:12,291
+different story! So the model also gives every word a seat number, which says where it stands
+
+142
+00:12:12,291 --> 00:12:17,404
+in the line. This is called the position. And only with it, the order counts.
+
+143
+00:12:18,734 --> 00:12:25,098
+All this listening has a price. If every word looks at every word, the work grows very fast.
+
+144
+00:12:25,478 --> 00:12:29,222
+Ten words. Ten times ten, that is one hundred looks.
+
+145
+00:12:29,602 --> 00:12:33,723
+One thousand words, a few pages. Already one million looks.
+
+146
+00:12:34,103 --> 00:12:37,523
+And one hundred thousand words, a whole thick book.
+
+147
+00:12:37,523 --> 00:12:40,808
+Ten billion! And that is for one single listener.
+
+148
+00:12:41,188 --> 00:12:47,639
+So ten times more text means one hundred times more looks. The lock saves about half of it,
+
+149
+00:12:47,639 --> 00:12:54,231
+and engineers have found clever shortcuts. But this is one big reason why very long texts are
+
+150
+00:12:54,231 --> 00:12:58,200
+slow and expensive. And why a context window has an end.
+
+151
+00:12:59,530 --> 00:13:05,018
+So what can you do with this, tomorrow at work? Help the lamps to find the right words.
+
+152
+00:13:05,398 --> 00:13:10,505
+Use names. Do not write, send it to him. Write, send the invoice to Kabir.
+
+153
+00:13:10,885 --> 00:13:15,922
+Put the clue into the text. The model can only shine on words that are there.
+
+154
+00:13:16,302 --> 00:13:22,234
+Clear away the noise. Ten old emails that do not matter also take a bit of the light.
+
+155
+00:13:22,614 --> 00:13:28,495
+And for a new topic, open a new chat. Then the old guests are not in the room any more.
+
+156
+00:13:29,825 --> 00:13:32,156
+Let us clear up the most common mistakes.
+
+157
+00:13:32,536 --> 00:13:34,059
+Many people think this.
+
+158
+00:13:34,439 --> 00:13:40,788
+Attention means that the machine is awake, and interested. No. It is only a weighing with
+
+159
+00:13:40,788 --> 00:13:43,213
+numbers. Multiply, add, and share.
+
+160
+00:13:43,593 --> 00:13:47,446
+And, the beams show exactly why the model said something.
+
+161
+00:13:47,446 --> 00:13:51,298
+Not quite. They are a clue, but not the full explanation.
+
+162
+00:13:51,678 --> 00:13:53,310
+So remember this instead.
+
+163
+00:13:53,690 --> 00:13:59,712
+Attention mixes information between the words. Other parts of the model work on it too.
+
+164
+00:14:00,092 --> 00:14:06,217
+And it can look at the wrong guest. I tried, Anna met Tom at the party, and he. And the same
+
+165
+00:14:06,217 --> 00:14:08,946
+listener looked more at Anna than at Tom.
+
+166
+00:14:10,276 --> 00:14:14,264
+Time for a quick quiz. Pause the video if you need more time.
+
+167
+00:14:14,644 --> 00:14:21,188
+Question one. A query is three, one. It meets a key with one, two. What is the score? A,
+
+168
+00:14:21,188 --> 00:14:23,865
+three. B, five. C, six. Or D, seven?
+
+169
+00:14:24,615 --> 00:14:30,983
+The answer is B. Three times one is three. One times two is two. And together, that is five.
+
+170
+00:14:32,313 --> 00:14:36,203
+Question two. In GPT-2, the word, it, looked at the
+
+171
+00:14:36,203 --> 00:14:39,483
+cat, but also quite a lot at the fish. Why?
+
+172
+00:14:40,233 --> 00:14:46,456
+Is it A, because cat and fish mean the same? B, because attention is random? C, because the
+
+173
+00:14:46,456 --> 00:14:52,474
+word full comes later, and it was still hidden? Or D, because the sentence was too long?
+
+174
+00:14:53,224 --> 00:14:59,661
+The answer is C. A chat model can only look back. At that moment, the clue was not there yet.
+
+175
+00:15:00,991 --> 00:15:05,076
+Very good. Let us put it all together, in five short lines.
+
+176
+00:15:05,456 --> 00:15:08,650
+Attention says how much each word listens to the
+
+177
+00:15:08,650 --> 00:15:11,911
+others. The shares add up to one hundred percent.
+
+178
+00:15:12,291 --> 00:15:16,612
+The query asks, the key is the badge, and the value is the message.
+
+179
+00:15:16,992 --> 00:15:22,495
+The score comes from multiply and add. Softmax turns the scores into shares.
+
+180
+00:15:22,875 --> 00:15:26,980
+Then the word takes a mix of the values, and its meaning moves.
+
+181
+00:15:27,360 --> 00:15:31,887
+Many heads listen at once. And in a chat model, they only look back.
+
+182
+00:15:33,217 --> 00:15:36,735
+Here is your homework. Write this sentence on paper. Ravi
+
+183
+00:15:36,735 --> 00:15:39,945
+gave the book to Sara, because she had asked for it.
+
+184
+00:15:40,325 --> 00:15:46,337
+Draw the beams from the word, she. And then from the word, it. Give each beam a percentage.
+
+185
+00:15:46,337 --> 00:15:52,348
+And then write your own sentence, where one changed word swings the light to another guest.
+
+186
+00:15:52,348 --> 00:15:54,924
+Share it in the comments. I am curious!
+
+187
+00:15:56,254 --> 00:15:58,270
+Thank you for learning with me today.
+
+188
+00:15:58,650 --> 00:16:04,309
+If you can now see the light between the words, please like the video, share it with a
+
+189
+00:16:04,309 --> 00:16:06,942
+friend, and subscribe to Gradient Gully.
+
+190
+00:16:07,322 --> 00:16:14,053
+In the next lesson, we put everything together. Tokens, embeddings, and attention become one
+
+191
+00:16:14,053 --> 00:16:20,785
+machine. It is the transformer, the T in ChatGPT. We will see it as a team that passes notes
+
+192
+00:16:20,785 --> 00:16:22,980
+around a table. See you there!
